@@ -61,6 +61,8 @@
   #hint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:9.5px;letter-spacing:.15em;
     color:#f1f1f3;background:rgba(22,22,26,.55);padding:7px 15px 7px 17px;border-radius:20px;
     pointer-events:none;opacity:0;transition:opacity .4s;z-index:5;text-indent:.16em;box-shadow:0 2px 12px rgba(0,0,0,.25);}
+  #hint{white-space:nowrap;}
+  body.touch #hint{font-size:9px;letter-spacing:.1em;padding:7px 14px;text-indent:0;}
   #hint.on{opacity:1;}
   #lookstat{position:fixed;left:12px;bottom:12px;z-index:7;font-family:var(--mono);font-size:10px;
     letter-spacing:.08em;color:#84847c;background:rgba(22,22,26,.5);color:#cfcfd4;
@@ -775,7 +777,7 @@ function contactShadow(parent, x, z, r, sx = 1, sz = 1, op = 0.13) {   // soft e
   s.rotation.x = -Math.PI / 2; s.scale.set(sx, sz, 1); s.position.set(x, 0.012, z);
   parent.add(s); return s;
 }
-const ceilMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: 1.0, emissive: 0xf3ebdc, emissiveIntensity: 0.22 });
+const ceilMat = new THREE.MeshBasicMaterial({ color: 0xffffff });   // painted by finishRoom()
 
 // floor: SOLID wood, no mirror pass. The Reflector's low-res reflections were already on
 // record crawling the floor as pale ghost shapes, and view-dependent crawl only shows in
@@ -795,7 +797,6 @@ woodTop.rotation.x = -Math.PI / 2; woodTop.position.y = 0.001; woodTop.receiveSh
     // white patches (the "weird white spots" the user flagged by the door, the vitrine
     // and the hero). Saturated tints at low alpha read as LIGHT on wood; the AO overlay
     // is what carries the floor's depth now, so these can stay whispers.
-    radial(g, px(0), pz(0), px(4.6) - px(0), pz(11.5) - pz(0), 'rgba(210,226,238,0.10)');   // skylight: cool, wide, faint
     // hero pool: the warm ellipse in front of the canvas
     radial(g, px(0), pz(-14.6), px(4.4) - px(0), pz(-11.2) - pz(-14.6), 'rgba(255,212,158,0.20)');
     // door spill: daylight reaching just inside
@@ -832,6 +833,7 @@ const SKY_W = 3.5, SKY_L = 24, WELL_H = 0.55;
    [0, -(SKY_L / 2 + endD / 2), SKY_W, endD], [0, SKY_L / 2 + endD / 2, SKY_W, endD]]
     .forEach(([cx, cz, w, d]) => {
       const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), ceilMat);
+      const uv = p.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (cx + (uv.getX(i) - 0.5) * w) / RW + 0.5, (cz + (uv.getY(i) - 0.5) * d) / RD + 0.5);   // one coat across all four slabs
       p.rotation.x = Math.PI / 2; p.position.set(cx, RH, cz); scene.add(p);
     });
   // the well: light walls rising from the opening to the glass — depth is what sells it
@@ -866,19 +868,16 @@ const SKY_W = 3.5, SKY_L = 24, WELL_H = 0.55;
     const day = null; if (day) scene.add(day);
   }
 }
-// quiet ceiling structure: two recessed vent/service slots running the room's length,
-// low-contrast — looking up shouldn't read as a void, but this must stay restrained
+// two slim slots running the room's length. they were wide grey strips with crossbars, whose ends stuck out as ticks
 for (const vx of [-5.5, 5.5]) {
-  const slot = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 25),
-    new THREE.MeshStandardMaterial({ color: 0xd2d0c7, roughness: 1 }));
+  const slot = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 25), new THREE.MeshBasicMaterial({ color: 0x45464a }));
   slot.rotation.x = Math.PI / 2; slot.position.set(vx, RH - 0.008, 0); scene.add(slot);
-  // crossbars hint at vent grating; bars at ±12.5 CAP the slot ends so they don't stop dead.
-  // bars sit 16mm below the slot plane — at 1mm they z-fought it and shimmered in motion
-  for (let gz = -12.5; gz <= 12.5; gz += 5) {
-    const bar = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.06),
-      new THREE.MeshStandardMaterial({ color: 0xbfbdb4, roughness: 1 }));
-    bar.rotation.x = Math.PI / 2; bar.position.set(vx, RH - 0.024, gz); scene.add(bar);
-  }
+}
+// a thin square edge around the skylight, so the opening is finished and not just cut
+{
+  const lip = new THREE.MeshBasicMaterial({ color: 0xb3b6b9 }), T = 0.07;
+  [[0, -SKY_L / 2 - T / 2, SKY_W + 2 * T, T], [0, SKY_L / 2 + T / 2, SKY_W + 2 * T, T], [-SKY_W / 2 - T / 2, 0, T, SKY_L], [SKY_W / 2 + T / 2, 0, T, SKY_L]].forEach(([x, z, w, d]) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.03, d), lip); m.position.set(x, RH - 0.012, z); scene.add(m); });
 }
 function wall(w, h, x, y, z, ry, mat = wallMat) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
@@ -893,12 +892,14 @@ wall(RW, RH, 0, RH / 2, -RD / 2, 0, heroWallMat);
 // refs kept module-scoped so the mint handler can pulse the cove — the room breathes
 // with the market (motion reports state: fires on mint events only, never idly)
 let coveStrip = null, coveGlowPulse = null, covePulse = 0;
-const COVE_STRIP_REST = 1.6, COVE_WASH_REST = 2.2;
+const COVE_STRIP_REST = 1.28, COVE_WASH_REST = 2.2;
 {
   const coveY = RH - 0.28, coveZ = -RD / 2 + 0.12;
   coveStrip = new THREE.Mesh(new THREE.BoxGeometry(RW - 0.1, 0.07, 0.07),   // spans nearly wall-to-wall; the RW-1.2 version left floating ends at the corners
     new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffdca8, emissiveIntensity: COVE_STRIP_REST, roughness: 1 }));
-  coveStrip.position.set(0, coveY, coveZ); scene.add(coveStrip);
+  coveStrip.position.set(0, coveY, coveZ); coveStrip.visible = false; scene.add(coveStrip);   // the box only shows while a mint flares it
+  const lineTex = glowTex((g, w, hh) => { const im = g.createImageData(w, hh); for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) { const m = Math.abs((y + 0.5) / hh - 0.5) * 0.24, a = 1 - Math.min(1, Math.max(0, (m - 0.026) / 0.03)), o = (y * w + x) * 4; im.data[o] = 255; im.data[o + 1] = 236; im.data[o + 2] = 204; im.data[o + 3] = 255 * a * a * (3 - 2 * a); } g.putImageData(im, 0, 0); }, 16, 128); lineTex.anisotropy = 16;
+  const line = new THREE.Mesh(new THREE.PlaneGeometry(RW - 0.1, 0.24), new THREE.MeshBasicMaterial({ map: lineTex, transparent: true, depthWrite: false })); line.position.set(0, coveY, coveZ + 0.036); line.renderOrder = 2; scene.add(line);
   // the wash the cove threw down the charcoal wall, painted: warm band fading downward
   // audit fix: the band floated ~1.2m below the ceiling and read as a detached grey-brown
   // stripe. The real wash was brightest AT the ceiling line, fading down. Hug the cove.
@@ -911,12 +912,14 @@ const COVE_STRIP_REST = 1.6, COVE_WASH_REST = 2.2;
   // (the static wash band was REMOVED — after the bloom unification the strip itself
   //  glows, and the painted band just bled light down the wall. The pulse band below is
   //  invisible at rest and flares only on a real mint — motion that reports state.)
+  const washTex = glowTex((g, w, hh) => { const im = g.createImageData(w, hh); for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) { const m = (y + 0.5) / hh * 1.6 - 0.28, a = 0.30 * Math.exp(-Math.abs(m) / 0.24) * Math.min(1, (1.32 - m) / 0.3), o = (y * w + x) * 4; im.data[o] = 255; im.data[o + 1] = 214; im.data[o + 2] = 158; im.data[o + 3] = Math.max(0, a * 255 + Math.random() - 0.5); } g.putImageData(im, 0, 0); }, 64, 256);
+  const wash = new THREE.Mesh(new THREE.PlaneGeometry(RW, 1.6), glowMat(washTex, 1)); wash.position.set(0, RH - 0.8, -RD / 2 + 0.02); wash.renderOrder = 1; scene.add(wash);
   coveGlowPulse = new THREE.Mesh(new THREE.PlaneGeometry(RW - 1.4, 1.3), glowMat(bandTex, 0));
   coveGlowPulse.position.set(0, coveY - 0.62, coveZ + 0.07); coveGlowPulse.renderOrder = 1; scene.add(coveGlowPulse);
 }
 function stepCove(dt) {
   if (covePulse <= 0) return;
-  covePulse = Math.max(0, covePulse - dt / 0.8);          // one breath: swell handed in, ~0.8s decay
+  covePulse = Math.max(0, covePulse - dt / 0.8); coveStrip.visible = covePulse > 0;          // one breath: swell handed in, ~0.8s decay
   const e = covePulse * covePulse;                        // ease-out
   coveStrip.material.emissiveIntensity = COVE_STRIP_REST + 3.4 * e;
   coveGlowPulse.material.opacity = Math.min(1, 0.8 * e);   // the wall flare, as paint
@@ -2517,6 +2520,7 @@ function tag(title, by, w) {   // the small card beside a piece
   draw(g0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; inkReady.then(() => { const c2 = document.createElement('canvas'); c2.width = c.width; c2.height = c.height; draw(c2.getContext('2d')); t.image = c2; t.needsUpdate = true; });   // a fresh canvas: the first one keeps the stand-in italic it was drawn with
   return new THREE.Mesh(new THREE.PlaneGeometry(w, w * c.height / 512), new THREE.MeshBasicMaterial({ map: t, color: 0xdedad0 }));
 }
+const CEIL = { paint: [1.0, 0.985, 0.955], base: 0.62, lift: 0.36 }, DAY = { power: 1.12, tight: 1.8 }, SATIN = { face: 0.025, edge: 0.32 }, OAK = 0xb28a5e, BLOCKERS = [[0, -5.6, 4.6, 1.0, 0.78, '0.02', 0], [0, 0.9, 1.4, 1.95, 0.78, '0.02', 0], [2.9, 9.4, 1.6, 0.6, 1.0, '0.17, 0.11, 0.06', -0.34]];
 const CLOSE_ART = [];
 function wallGroup(side, z) { const g = new THREE.Group(); g.position.set(side * (RW / 2 - 0.004), 0, z); g.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2; scene.add(g); return g; }
 const wallSpot = (side, z, x, y, back) => { const wz = z + (side === -1 ? -x : x); return { pos: [side * (LX - back), Math.min(1.75, Math.max(1.45, y)), wz], look: [side * LX, y, wz] }; };
@@ -2543,6 +2547,64 @@ const wallSpot = (side, z, x, y, back) => { const wz = z + (side === -1 ? -x : x
   const wt = wallText({ title: ['From my', 'collection'], sub: [] }, 2.3); wt.position.set(-4.75, 2.62, 0.012); g.add(wt);
 }
 
+// ---- the last coat: ceiling, daylight and floor finish ----
+function lightTex(W, H, f) {   // f(x, z) in metres gives [r, g, b] light, 0..1
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), im = g.createImageData(W, H), enc = v => 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const q = f(((i + 0.5) / W - 0.5) * RW, ((j + 0.5) / H - 0.5) * RD), o = (j * W + i) * 4, nz = (Math.random() - 0.5) * 1.6; for (let k = 0; k < 3; k++) im.data[o + k] = enc(Math.max(0, Math.min(1, q[k]))) + nz; im.data[o + 3] = 255; }
+  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+{
+  // ceiling: brightest beside the skylight, easing off toward the walls and corners
+  ceilMat.map = surface('plaster', 3.2, RW, RD); ceilMat.color.setRGB(CEIL.paint[0], CEIL.paint[1], CEIL.paint[2]);
+  const cl = lightTex(256, 272, (x, z) => { const dx = Math.max(0, Math.abs(x) - SKY_W / 2), dz = Math.max(0, Math.abs(z) - SKY_L / 2), d = Math.hypot(dx, dz), e = Math.min(RW / 2 - Math.abs(x), RD / 2 - Math.abs(z)), back = Math.exp(-(z + RD / 2) / 3.2);
+    const v = (CEIL.base + CEIL.lift * Math.exp(-d / 4.2)) * (1 - 0.20 * Math.exp(-e / 1.1)) * (1 - 0.16 * back), cool = Math.exp(-d / 3); return [v * (1 - 0.018 * cool), v, v * (1 + 0.022 * cool)]; });
+  cl.flipY = false; ceilMat.lightMap = cl; ceilMat.lightMapIntensity = Math.PI; ceilMat.needsUpdate = true;
+  // daylight: how much of the skylight each spot on the floor can see, worked out from the real opening
+  const NX = 5, NZ = 30, day = (x, z) => { let s = 0; for (let a = 0; a < NX; a++) for (let b = 0; b < NZ; b++) { const dx = ((a + 0.5) / NX - 0.5) * SKY_W - x, dz = ((b + 0.5) / NZ - 0.5) * SKY_L - z, r2 = dx * dx + dz * dz + RH * RH; s += RH * RH / (r2 * r2); } return s; };
+  const top = day(0, 0), dl = lightTex(128, 136, (x, z) => { const v = Math.pow(day(x, z) / top, DAY.tight); return [v * 0.93, v * 0.98, v]; });
+  dl.flipY = false; woodTop.geometry.attributes.uv.needsUpdate = true;
+  woodTop.material.lightMap = dl; woodTop.material.lightMapIntensity = DAY.power; woodTop.material.roughness = 0.7;
+  // satin finish: the floor softly picks up the walls, the canvas and the skylight at a low angle. worked out from the room's shape,
+  // not a mirrored picture: the mirrored one crawled while you walked
+  woodTop.material.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWp = (modelMatrix * vec4(position, 1.0)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vWp;
+float bx(float v, float c, float h, float s) { return smoothstep(-s, s, h - abs(v - c)); }
+vec3 roomSeen(vec3 p, vec3 r) {
+  float sx = r.x > 0.0 ? 1.0 : -1.0, sz = r.z > 0.0 ? 1.0 : -1.0;
+  float tx = (sx * ${(RW / 2).toFixed(1)} - p.x) / (abs(r.x) < 1e-4 ? sx * 1e-4 : r.x), tz = (sz * ${(RD / 2).toFixed(1)} - p.z) / (abs(r.z) < 1e-4 ? sz * 1e-4 : r.z), ty = ${RH.toFixed(1)} / max(r.y, 1e-3);
+  float s = 0.3 + 0.13 * min(tx, tz);
+  vec3 a = p + r * tx, b = p + r * tz, c = p + r * ty;
+  vec3 left = mix(vec3(0.52, 0.49, 0.43), vec3(0.075, 0.016, 0.012), bx(a.z, -8.95, 4.35, s) * bx(a.y, 2.67, 2.67, s));
+  vec3 side = mix(left, vec3(0.022, 0.058, 0.036), step(0.0, sx));
+  vec3 back = mix(vec3(0.012, 0.012, 0.016), vec3(0.42, 0.41, 0.38), bx(b.x, 0.0, ${(HS / 2).toFixed(2)}, s) * bx(b.y, ${(3.1).toFixed(2)}, ${(HS / 2).toFixed(2)}, s));
+  vec3 ends = mix(back, vec3(0.50, 0.48, 0.43), step(0.0, sz));
+  vec3 walls = mix(side, ends, smoothstep(-s, s, abs(a.z) - ${(RD / 2).toFixed(1)}));
+  float up = p.y + r.y * min(tx, tz);
+  vec3 lid = mix(vec3(0.46), vec3(1.05, 1.12, 1.18), bx(c.x, 0.0, ${(SKY_W / 2).toFixed(2)}, 0.5 + 0.03 * ty) * bx(c.z, 0.0, ${(SKY_L / 2).toFixed(1)}, 0.8 + 0.03 * ty));
+  vec3 o = mix(walls, lid, smoothstep(-s, s, up - ${RH.toFixed(1)}));
+  ${BLOCKERS.map(([x, z, w, d, hh, c, turn]) => `{ mat2 m = mat2(${Math.cos(turn).toFixed(5)}, ${Math.sin(turn).toFixed(5)}, ${(-Math.sin(turn)).toFixed(5)}, ${Math.cos(turn).toFixed(5)}); vec2 lp = m * (p.xz - vec2(${x.toFixed(2)}, ${z.toFixed(2)})), lr = m * r.xz; float t = ((lr.y < 0.0 ? ${(d / 2).toFixed(2)} : ${(-d / 2).toFixed(2)}) - lp.y) / (abs(lr.y) < 1e-4 ? 1e-4 : lr.y); vec3 q = vec3(lp.x + lr.x * t, p.y + r.y * t, 0.0); o = mix(o, vec3(${c}), step(0.0, t) * bx(q.x, 0.0, ${(w / 2).toFixed(2)}, 0.10 + 0.05 * t) * (1.0 - smoothstep(${(hh - 0.12).toFixed(2)}, ${(hh + 0.12).toFixed(2)}, q.y))); }`).join(' ')}
+  return o;
+}`).replace('#include <opaque_fragment>', `{
+  vec3 V = normalize(cameraPosition - vWp), R = reflect(-V, vec3(0.0, 1.0, 0.0)); float ct = max(V.y, 0.0), F = ${SATIN.face.toFixed(3)} + ${SATIN.edge.toFixed(3)} * pow(1.0 - ct, 4.0);
+  outgoingLight = outgoingLight * (1.0 - F) + roomSeen(vWp, R) * F * (0.86 + 0.5 * diffuseColor.g);
+}
+#include <opaque_fragment>`);
+  };
+  woodTop.material.needsUpdate = true;
+  // oak: grain drawn at real size and running along each board. every piece of furniture shares it
+  const S = 1024, oc = document.createElement('canvas'); oc.width = S; oc.height = S; const g = oc.getContext('2d'); let sd = 409; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = '#dcdcdc'; g.fillRect(0, 0, S, S);
+  for (let k = 0; k < 60; k++) { const y = rnd() * S, hh = 12 + rnd() * 50, a = 0.02 + rnd() * 0.045, q = g.createLinearGradient(0, y, 0, y + hh), c = rnd() < 0.5 ? '70,46,26' : '255,240,214'; q.addColorStop(0, `rgba(${c},0)`); q.addColorStop(0.5, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(0, y, S, hh); }
+  const wave = [1, 2, 3].map(n => ({ n, a: (6 - n * 1.4) * rnd(), p: rnd() * 6.28 })), bend = x => wave.reduce((s, w) => s + w.a * Math.sin(x / S * 6.2832 * w.n + w.p), 0);
+  for (let k = 0; k < 420; k++) { const y = rnd() * S, a = 0.03 + rnd() * 0.09, b = 0.6 + rnd() * 0.8; g.strokeStyle = rnd() < 0.75 ? `rgba(74,48,26,${a})` : `rgba(255,238,208,${a})`; g.lineWidth = 0.6 + rnd() * 1.5; g.beginPath(); for (let x = 0; x <= S; x += 32) g[x ? 'lineTo' : 'moveTo'](x, y + bend(x) * b); g.stroke(); }
+  for (let k = 0; k < 1500; k++) { const x = rnd() * S, y = rnd() * S, l = 6 + rnd() * 22; g.strokeStyle = `rgba(60,38,20,${0.05 + rnd() * 0.12})`; g.lineWidth = 0.9; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y + (rnd() - 0.5)); g.stroke(); }   // the short dark pores oak has
+  const ot = new THREE.CanvasTexture(oc); ot.wrapS = ot.wrapT = THREE.RepeatWrapping; ot.colorSpace = THREE.SRGBColorSpace; ot.anisotropy = 16;
+  oakMat.map = ot; oakMat.color.set(OAK); oakMat.roughness = 0.6; oakMat.metalness = 0; oakMat.needsUpdate = true;
+  let nth = 0; scene.traverse(o => { const p = o.isMesh && o.material === oakMat && o.geometry.parameters; if (!p || !p.depth) return; const off = 0.37 * nth++, uv = o.geometry.attributes.uv, D = [p.width, p.height, p.depth];
+    [[2, 1], [2, 1], [0, 2], [0, 2], [0, 1], [0, 1]].forEach(([u, v], f) => { for (let i = f * 4; i < f * 4 + 4; i++) { const a = uv.getX(i) * D[u], b = uv.getY(i) * D[v]; if (D[u] >= D[v]) uv.setXY(i, a / 1.3 + off, b / 1.3 + off * 1.7 + f * 0.21); else uv.setXY(i, b / 1.3 + off, a / 1.3 + off * 1.7 + f * 0.21); } }); uv.needsUpdate = true; });
+}
 paintWall(sideWall[-1], 'plaster', 2.6, RD, RH, PAINT.left, bakeLight(-1, 0, RD, RH, 0, 0.60)); paintWall(sideWall[1], 'lime', 4.2, RD, RH, PAINT.right, bakeLight(1, 0, RD, RH, 0, 0.50));
 SECTIONS.filter(s => s.panel).forEach(s => { const P = s.panel; paintWall(P.mat, 'linen', 0.95, P.w, P.h, PAINT.panel, bakeLight(s.side, P.z, P.w, P.h, P.d, 0.44)); });
 heroWallMat.map = surface('plaster', 2.6, RW, RH); heroWallMat.color.multiplyScalar(1.28); heroWallMat.needsUpdate = true;
