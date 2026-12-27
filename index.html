@@ -258,6 +258,8 @@
   .bk-toc span{display:block;margin-top:3px;font-family:var(--mono);font-size:10.5px;color:#84847c;} .bk-pics{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;height:100%;} .bk-pics figure{margin:0;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;} .bk-pics img{display:block;max-width:100%;height:min(196px,24vh);object-fit:contain;box-shadow:0 0 0 7px #fbf8f0,0 5px 14px 6px rgba(50,34,18,.30);} .bk-pics figcaption{margin-top:15px;font-family:var(--mono);font-size:10px;color:#84847c;}
   .bk-row{display:flex;align-items:center;gap:18px;padding:12px 0;border-top:1px solid var(--rule);} .bk-row img{width:96px;height:96px;object-fit:contain;flex:none;} .bk-row b{display:block;font-weight:400;font-size:18px;} .bk-row span{font-family:var(--mono);font-size:10.5px;color:#84847c;}
   .bk-nav{display:flex;justify-content:center;gap:34px;align-items:center;margin-top:16px;} .bk-nav button{border:none;background:none;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:#efe8d8;cursor:pointer;padding:8px 4px;} .bk-nav button:disabled{opacity:.25;cursor:default;} .bk-nav i{font-style:normal;font-family:var(--mono);font-size:11px;color:#b5ad9c;}
+  #bromint{appearance:none;border:none;background:none;margin:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation;}
+  #mint .perk{margin:14px 0 0;font-family:var(--serif);font-size:13.5px;color:var(--ink);line-height:1.6;}
   #mint .lede,#gbnote .lede{margin:0 0 22px;font-family:var(--serif);font-style:italic;font-size:13.5px;color:#4c4c46;
     line-height:1.75;}
   #mint .row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--rule);
@@ -554,7 +556,7 @@ level  255  202  153  110  71   38   13   0</pre>
           </div>
           <figcaption class="cap">SUNDAY MORNINGS WITH MY AUNT · ON THE WALL NOW</figcaption>
         </figure>
-        <p>Minting is open at the kiosk beside the canvas. The auction opens only when the
+        <p><button type="button" id="bromint">Minting is open</button> at the kiosk beside the canvas. The auction opens only when the
         last sale happens. The roped piece on the charcoal wall is waiting for it.</p>
       </section>
     </div>
@@ -589,6 +591,7 @@ body.clean:not(.touch) #sticks { display: none !important; }
     <div class="row"><span>Remaining</span><b id="m-left">—</b></div>
     <div class="row"><span>Price</span><b id="m-price">—</b></div>
     <div class="row"><span>Wallet</span><b id="m-wallet">not connected</b></div>
+    <p class="perk">Pixel holders get first access to everything tenfin9ers makes.</p>
     <div class="mintrow">
       <div class="qty"><button id="m-minus" aria-label="Fewer">−</button><span id="m-qty">1</span><button id="m-plus" aria-label="More">+</button></div>
       <button class="cta" id="m-go">CONNECT WALLET</button>
@@ -658,6 +661,8 @@ function radial(g, x, y, rx, ry, rgba) {
 // ---- room (enlarged so collab sections breathe) ----
 const RW = 32, RD = 34, RH = 6.2;
 const SHOOT = location.search.includes('shoot');
+const SEE = new URLSearchParams(location.search).get('see');   // /the-trophy sends you here as ?see=the-trophy: you arrive in front of that photo
+const SEE_AT = {}, slugOf = t => t.toLowerCase().replace(/[\u2019']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const DEBUG = location.search.includes('debug');   // ?debug: status line + window.__ hooks, hidden for visitors
 const REC = new URLSearchParams(location.search).get('rec');   // ?rec=plotter|glitch|sign: film a ~5s clip of one living element (inert otherwise)
 const PERF = location.search.includes('perf');     // ?perf: fps + cost-toggle overlay for profiling on real devices
@@ -2531,8 +2536,16 @@ const wallSpot = (side, z, x, y, back) => { const wz = z + (side === -1 ? -x : x
   cols.forEach((c, ci) => { const cx = x + widths[ci] / 2, tall = c.reduce((a, p) => a + p.h, 0) + GAP * (c.length - 1); let y = MID + tall / 2 + (ci % 2 ? 0.05 : -0.04);
     c.forEach((p, pi) => { const slack = (widths[ci] - p.w) / 2, px = cx + slack * ((ci + pi) % 2 ? 0.7 : -0.7), py = y - p.h / 2; y -= p.h + GAP; p.f.position.set(px, py, 0.01); g.add(p.f); g.updateMatrixWorld(true); CLOSE_ART.push({ url: 'sm-aunt-' + String(p.n).padStart(2, '0') + '-l.jpg', m: p.f.userData.art.material, small: p.f.userData.art.material.map, at: p.f.getWorldPosition(new THREE.Vector3()) });
       const s = wallShade(p.w, p.h); s.position.x = px + 0.03; s.position.y = py - 0.05; g.add(s);
-      glideTargets.push({ obj: p.f, near: true, view: wallSpot(F.side, F.z, px, py, 1.05 + p.ph * 1.15) }); });
+      glideTargets.push({ obj: p.f, near: true, view: wallSpot(F.side, F.z, px, py, 1.05 + p.ph * 1.15) });
+      const half = Math.tan(camera.fov * Math.PI / 360), fit = Math.max(1.05 + p.ph * 1.15, p.h * 0.64 / half, p.w * 0.58 / (half * innerWidth / innerHeight));   // whole frame on screen
+      SEE_AT[slugOf(p.t)] = { ...wallSpot(F.side, F.z, px, py, fit), h: p.h }; });
     x += widths[ci] + GAP; });
+  SEE_AT.mint = { pos: [7.7, 1.6, -12.5], look: [8.9, 1.15, -14.4] };
+  const seeNow = s => { camera.position.set(...SEE_AT[s].pos); camera.lookAt(...SEE_AT[s].look); };
+  if (DEBUG) window.__see = s => {   // the preview pictures: straight on and close, a long lens, like a catalogue photo
+    const a = SEE_AT[s]; camera.fov = 34; camera.updateProjectionMatrix(); camera.position.set(a.look[0] - F.side * a.h * 0.6 / Math.tan(17 * Math.PI / 180), a.look[1], a.look[2]); camera.lookAt(...a.look); };
+  if (SEE && Object.hasOwn(SEE_AT, SEE)) { seeNow(SEE);   // an unknown name just opens the front door
+    const q = new URLSearchParams(location.search); q.delete('see'); try { history.replaceState(null, '', '/' + SEE + (q.size ? '?' + q : '')); } catch (_) {} }   // the address bar keeps the link worth copying
   const wt = wallText({ title: ['Sunday Mornings', 'with My Aunt'], sub: ['tenfin9ers, 2026', '18 pieces, all collected'], ink: '#efe8d8', dim: '#b9c2b2' }, 3.1); wt.position.set(-total / 2 - 1.75, 2.42, 0.012); g.add(wt);
   for (let k = 0; k < 7; k++) { const lx = -total / 2 + total * (k + 0.5) / 7, wz = F.z + lx; aimedSpot(F.side * (RW / 2 - 0.3), MID, wz, F.side * (RW / 2 - 1.6), wz, 5, true); }
   glideTargets.push({ obj: wt, view: { pos: [F.side * (LX - 8.6), 1.6, F.z], look: [F.side * LX, 2.2, F.z] } });   // the title takes you to where the whole wall fits
@@ -2810,15 +2823,16 @@ function openBrochure(leafId) {
   paintBroCanvas(); BRO_HEART.setActive(true);           // the guide's live prints wake with it
   if (!broCanvasTimer) broCanvasTimer = setInterval(paintBroCanvas, 60000);
 }
-function closeBrochure() {
+function closeBrochure(toMint) {
   broOpen = false; broWhich = null; panelOpen = false; browrap.classList.remove('on');
   BRO_HEART.setActive(false);
   if (broCanvasTimer) { clearInterval(broCanvasTimer); broCanvasTimer = null; }
   if (typeof lastPanelClose !== 'undefined') lastPanelClose = performance.now();
-  if (entered) { showHud(); if (typeof tryLock === 'function') tryLock(); }
+  if (entered && !toMint) { showHud(); if (typeof tryLock === 'function') tryLock(); }
 }
 broDock.addEventListener('click', e => { e.stopPropagation(); openBrochure(); });
 document.getElementById('brox').addEventListener('click', e => { e.stopPropagation(); closeBrochure(); });
+document.getElementById('bromint').addEventListener('click', e => { e.stopPropagation(); closeBrochure(true); openMint(); });
 browrap.addEventListener('click', e => { if (e.target === browrap) closeBrochure(); });
 
 // ---- the guide's LIVE prints ----
@@ -3095,7 +3109,7 @@ let panelOpen = false;
 // LOOK CONTROLS — pointer lock first (cursor pinned to the crosshair, deltas turn the
 // view); 1:1 cursor look is the automatic fallback when lock is denied or the watchdog
 // catches a dead lock.
-let entered = false;
+let entered = false, mintFirst = SEE === 'mint';   // /mint opens the card once, on arrival
 let hintFaded = false, hintTimer = 0;
 function showHud() { cross.classList.add('on'); muteBtn.classList.add('on'); broDock.classList.add('on');
   if (!(IS_TOUCH && hintFaded)) hint.classList.add('on');
@@ -3146,7 +3160,7 @@ function closeWizard() {
   wizOpen = false; panelOpen = false; wizwrap.classList.remove('on');
   try { localStorage.setItem('4096.gallery.onboarded', '1'); } catch (_) {}
   lastPanelClose = performance.now();
-  showHud(); tryLock();
+  showHud(); if (mintFirst) { mintFirst = false; openMint(); } else tryLock();   // first visit: the controls card comes first, then the mint card
 }
 document.getElementById('wizok').addEventListener('click', e => { e.stopPropagation(); closeWizard(); });
 enter.addEventListener('click', () => {
@@ -3156,6 +3170,7 @@ enter.addEventListener('click', () => {
   revealScene();          // fade the room up now — this is the arrival
   if (FILM) { /* film mode: no wizard, no HUD, no pointer lock — the camera is scripted */ }
   else if (!wizSeen()) openWizard();                    // first visit: controls card before the HUD
+  else if (mintFirst) { mintFirst = false; openMint(); }
   else { showHud(); tryLock(); }
 });
 let lockClickStrikes = 0;
