@@ -376,7 +376,8 @@
         </table>
         <p>Each channel is ranked across the whole collection and split into sixteen tones. Your
         pixel's colour is where it stands against every other pixel, not a fixed number. It moves
-        when other people trade, even when you do nothing. Holding is never passive.</p>
+        when other people trade. A pixel you never touch can change tone because the pixels ranked
+        around it did.</p>
         <p><b>The last sale.</b> The total climbs with every sale. When it reaches a hidden
         target, the sealed number committed as a hash before launch, the canvas sets forever.
         It mints as a single artwork and opens at 1 ETH with no deadline. Proceeds split
@@ -386,8 +387,8 @@
       </section>
       <section class="leaf" id="bro-method">
         <h4>METHOD</h4>
-        <h3>Everything, in the open</h3>
-        <p>Every rule that decides a pixel's colour, written out in full. Here's the short version.</p>
+        <h3>How a colour is decided</h3>
+        <p>Each pixel has three numbers, one for each channel. This is how the contract works each one out.</p>
         <p><b>Red, how often it sells.</b> Total sales. A sale is any transfer where the caller
         is not the sender, meaning a marketplace fill. Self-transfers, gifts, and the mint do
         not count.</p>
@@ -410,8 +411,8 @@ rhythm   = √variance                  (seconds, log-quantised)</pre>
         <pre>open = now − lastSale
 hold = max(open, longestGap)
 key  = qLog(hold)</pre>
-        <p>The hold running right now counts. Blue is the patient channel. It rewards the thing
-        the other two punish.</p>
+        <p>The hold running right now counts. Of the three numbers, blue is the only one that
+        can grow while a pixel sits still. The other two move only when it sells.</p>
       </section>
       <section class="leaf" id="bro-richter">
         <h4>RICHTER</h4>
@@ -426,17 +427,17 @@ key  = qLog(hold)</pre>
         copies of each, and ran a random lottery to decide where all 4,096 squares would land. He
         painted none of the decisions himself. The original sold at Sotheby's in May 2023 for
         $21.8 million.</p>
-        <p>He painted it decades before computers were on every desk, and it looks exactly like
-        modern digital pixels. A math experiment on pure colour quietly predicted the world we now
-        live in.</p>
+        <p>He painted it decades before computers were on every desk, and it looks like
+        modern digital pixels. He got there with a colour formula and a lottery, the same two parts a
+        generative program has: a rule and a random number.</p>
         <p><b>Why it matters here.</b> Richter was refusing authorship. He built a system strict
         enough that his taste could not get into it, then let the system decide. 4096 borrows
         that structure and swaps the system. Where Richter used arithmetic and slips of paper,
         this uses a market. Nobody picks the colours here either. They are produced by
         people trading, none of whom can see what they are painting.</p>
-        <p>Richter was the hand that held the brush while a system decided the colours. We are
-        not even the hand. The market is the brush and every trade is a stroke. We built the
-        instrument and let go of it. The letting go is the point.</p>
+        <p>Richter still held the brush while his system decided the colours. Here nobody holds
+        one. The contract ranks the pixels by how they have traded and the colours follow. We wrote
+        the rules and deployed them, and they cannot be changed, by us or by anyone.</p>
       </section>
       <section class="leaf" id="bro-lineage">
         <h4>LINEAGE</h4>
@@ -460,7 +461,7 @@ key  = qLog(hold)</pre>
           <figure class="paste"><img src="lineage-jpeg.png" alt="JPEG by Jan Robert Leegte" class="px" loading="lazy"></figure>
           <div><p class="lin-l">04 · JPEG · JAN ROBERT LEEGTE</p>
           <p>A real JPEG built entirely from code, no source image anywhere in it, rendered fresh
-          from the token hash. Not a picture of compression. Compression, made out of itself.</p></div>
+          from the token hash. What you see is the compression itself, with no photo behind it.</p></div>
         </div>
         <div class="lin">
           <figure class="paste"><img src="heart.png" alt="The heart, craft #1154 on The Vessel" class="px" loading="lazy"></figure>
@@ -498,7 +499,7 @@ level  255  202  153  110  71   38   13   0</pre>
         at the muscle and travels to the tips. Rate and strength both come from brightness,
         about a second per beat at full, stretching past three by day six, stopped at zero. A
         dying heart pulses faintly before it stops.</p>
-        <p><b>The arteries.</b> Not drawn, grown. Five trunks leave the heart and walk outward
+        <p><b>The arteries.</b> They were grown by a rule. Five trunks leave the heart and walk outward
         one cell at a time, splitting and thinning, every decision from a single seeded random
         number generator. The seed is block <span class="mono">25,621,173</span>, the block 4096
         and its renderer were deployed in, fixed before any of this existed. The mint builds the
@@ -513,15 +514,15 @@ level  255  202  153  110  71   38   13   0</pre>
           <tr><th>Reserve</th><td>1.00 ETH, where bidding starts. There is no ceiling and no closing date.</td></tr>
           <tr><th>Length</th><td>24 hours. Nothing moves until someone bids.</td></tr>
         </table>
-        <p><b>How it ends.</b> There is no closing date. There is only a clock, and anyone
-        can push it back.</p>
+        <p><b>How it ends.</b> There is no closing date. A clock starts with the first bid, and
+        every bid after it pushes the end back.</p>
         <p>The first bid starts twenty four hours. Every bid after it adds five more minutes,
         whenever it lands, on the first morning or in the last thirty seconds. The additions
         accumulate. A hundred bids add more than eight hours to the end, even if they all
         arrive inside an hour.</p>
         <p>So a quiet auction closes in a day. A contested one runs for days, and a genuinely
-        fought one could run for weeks. The painting does not end when a timer says so. It
-        ends when people stop wanting it.</p>
+        fought one could run for weeks. The bidders set the end: twenty four hours, plus
+        five minutes for every bid after the first.</p>
         <p><b>Holder claim.</b> Proceeds split equally across all 4,096 pixels and are paid to
         whoever held each one at the last-sale block. Payment is pulled, not pushed. The claim
         goes live once the auction settles, and it stays available indefinitely. Selling a
