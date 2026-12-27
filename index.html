@@ -205,6 +205,8 @@
   #brochure .lin .lin-l{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:#6b675e;margin:0 0 5px;}
   #brochure .sheetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
   #brochure .sheetgrid img{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:#fbfaf6;}   /* contain, not cover: the tall pieces keep their riders' heads */
+  #brochure .sheetgrid.sm{gap:9px 7px;} #brochure .sheetgrid.sm img{aspect-ratio:3/2;object-fit:cover;}
+  #brochure .sheetgrid.sm span{display:block;font-family:var(--serif);font-size:10.5px;line-height:1.3;color:#33332e;margin-top:3px;}
   #brochure p{margin:0 0 13px;font-family:var(--serif);font-size:13px;line-height:1.75;color:#33332e;}
   #brochure .mono{font-family:var(--mono);font-size:11.5px;}
   #brochure table{width:100%;border-collapse:collapse;margin:6px 0 16px;font-family:var(--mono);font-size:11px;}
@@ -232,6 +234,28 @@
   #mint,#gbnote,#gvnote{width:min(400px,92vw);background:var(--paper);border:1px solid var(--rule);
     padding:30px 32px 26px;box-shadow:0 24px 70px rgba(27,27,25,.4);position:relative;color:var(--ink);}
   #mint h2,#gbnote h2{margin:0 0 12px;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.34em;}
+  #gbbody{max-height:min(70vh,640px);overflow-y:auto;}
+  #gbnote.book{width:min(940px,95vw);max-height:none;overflow:visible;background:none;border:none;box-shadow:none;padding:0;} #gbnote.book h2{display:none;} #gbnote.book #gbbody{max-height:none;overflow:visible;}
+  #gbnote.book .x{top:-38px;right:0;color:#efe8d8;font-size:22px;}
+  .bk{position:relative;display:flex;height:min(590px,74vh);perspective:2200px;background:#33271d;border-radius:5px;padding:9px 10px 11px;box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.07);}
+  .bk-p{position:relative;flex:1;min-width:0;height:100%;overflow:hidden;background-color:#f1ebdc;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23p)'/%3E%3C/svg%3E");}
+  .bk-p::after{content:'';position:absolute;inset:0;pointer-events:none;} .bk-l{border-radius:3px 0 0 3px;box-shadow:-2px 0 0 #e2dac8,-4px 0 0 #cfc6b2;} .bk-r{border-radius:0 3px 3px 0;box-shadow:2px 0 0 #e2dac8,4px 0 0 #cfc6b2;}
+  .bk-l::after{background:linear-gradient(270deg,rgba(50,34,18,.38),rgba(50,34,18,.10) 5%,transparent 17%);} .bk-r::after{background:linear-gradient(90deg,rgba(50,34,18,.38),rgba(50,34,18,.10) 5%,transparent 17%);}
+  .bk-in{box-sizing:border-box;height:100%;overflow-y:auto;padding:44px 46px 36px;font-family:var(--serif);font-size:15.5px;line-height:1.72;color:#33302a;}
+  .bk-leaf{position:absolute;top:9px;bottom:11px;left:50%;right:10px;transform-origin:0 50%;transform-style:preserve-3d;z-index:3;} .bk-leaf .bk-p{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;} .bk-leaf .back{transform:rotateY(180deg);}
+  .bk-leaf.fwd{animation:bkF .74s cubic-bezier(.45,.05,.3,1) forwards;} .bk-leaf.bwd{animation:bkF .74s cubic-bezier(.45,.05,.3,1) reverse forwards;} @keyframes bkF{from{transform:rotateY(0)}50%{transform:rotateY(-92deg) skewY(-1.4deg)}to{transform:rotateY(-180deg)}}
+  .bk-leaf.solo{left:10px;} .bk-leaf.solo.fwd,.bk-leaf.solo.bwd{animation-name:bkS;} @keyframes bkS{from{transform:rotateY(0)}to{transform:rotateY(-96deg)}}
+  .bk-plate{height:100%;display:grid;grid-template-columns:22px 22px;gap:5px;align-content:center;justify-content:center;text-align:center;} .bk-plate i{width:22px;height:22px;background:#a02f1c;} .bk-plate i:nth-child(2){background:#2c6338;} .bk-plate i:nth-child(3){background:#283a86;} .bk-plate i:nth-child(4){background:none;box-shadow:inset 0 0 0 1.5px #b9b09c;} .bk-plate b,.bk-plate span{grid-column:1/3;justify-self:center;white-space:nowrap;} .bk-plate b{font-weight:400;font-size:34px;line-height:1.2;margin-top:16px;} .bk-plate span{font-style:italic;color:#6f6656;}
+  .bk-title{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;} .bk-title h3{font-size:31px;margin:0;text-wrap:balance;} .bk-title span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#7b7260;} .bk-drop::first-letter{float:left;font-size:58px;line-height:.86;padding:6px 9px 0 0;color:#8c3340;}
+  @media (max-width:760px){ .bk{height:74vh;height:74dvh;} .bk-in{padding:30px 26px 28px;} .bk-plate,.bk-title{height:auto;padding:22px 0 26px;} .bk-title{gap:12px;} .bk-title h3{font-size:26px;} .bk-r{border-radius:3px;} }
+
+  #gbnote .cta{display:block;box-sizing:border-box;width:100%;margin-top:20px;padding:13px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-align:center;text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.2em;}
+  #gbnote .cta:hover{background:var(--paper);color:var(--ink);} #gbnote .note{margin:12px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:#84847c;}
+  .bk-in h3{margin:0 0 14px;font-weight:400;font-size:28px;line-height:1.25;} .bk-in p{margin:0 0 16px;} .bk-lede{font-style:italic;color:#4c4c46;}
+  .bk-date{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;line-height:1.8;color:#84847c;} .bk-toc{list-style:none;margin:18px 0 0;padding:0;} .bk-toc li{padding:15px 0;border-top:1px solid var(--rule);cursor:pointer;font-size:18px;} .bk-toc li:last-child{border-bottom:1px solid var(--rule);} .bk-toc li:hover{color:#8c3340;}
+  .bk-toc span{display:block;margin-top:3px;font-family:var(--mono);font-size:10.5px;color:#84847c;} .bk-pics{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;height:100%;} .bk-pics figure{margin:0;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;} .bk-pics img{display:block;max-width:100%;height:min(196px,24vh);object-fit:contain;box-shadow:0 0 0 7px #fbf8f0,0 5px 14px 6px rgba(50,34,18,.30);} .bk-pics figcaption{margin-top:15px;font-family:var(--mono);font-size:10px;color:#84847c;}
+  .bk-row{display:flex;align-items:center;gap:18px;padding:12px 0;border-top:1px solid var(--rule);} .bk-row img{width:96px;height:96px;object-fit:contain;flex:none;} .bk-row b{display:block;font-weight:400;font-size:18px;} .bk-row span{font-family:var(--mono);font-size:10.5px;color:#84847c;}
+  .bk-nav{display:flex;justify-content:center;gap:34px;align-items:center;margin-top:16px;} .bk-nav button{border:none;background:none;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:#efe8d8;cursor:pointer;padding:8px 4px;} .bk-nav button:disabled{opacity:.25;cursor:default;} .bk-nav i{font-style:normal;font-family:var(--mono);font-size:11px;color:#b5ad9c;}
   #mint .lede,#gbnote .lede{margin:0 0 22px;font-family:var(--serif);font-style:italic;font-size:13.5px;color:#4c4c46;
     line-height:1.75;}
   #mint .row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--rule);
@@ -321,19 +345,8 @@
   </div>
   <span class="bd-key">G</span>
 </div>
-<!-- the SHOW's own pamphlet, stacked with the guide (visibility rides #broDock.on via CSS) -->
-<div id="showDock" title="the show (H)">
-  <div class="bd-cover">
-    <!-- the card wears the sign's own treatments in miniature: the obeyed words carry the
-         print's RGB letter split, the broken words a channel-split shadow -->
-    <div class="sd-t"><span class="sd-r">SYST</span><span class="sd-g">EM</span><br><span class="sd-g">OB</span><span class="sd-b">EYED</span></div>
-    <div class="bd-rule"></div>
-    <div class="sd-vs">vs</div>
-    <div class="bd-rule"></div>
-    <div class="sd-t sd-glitch">SYSTEM<br>BROKEN</div>
-  </div>
-  <span class="bd-key">H</span>
-</div>
+
+
 
 <div id="browrap">
   <div id="brochure">
@@ -416,7 +429,7 @@ key  = qLog(hold)</pre>
         enough that his taste could not get into it, then let the system decide. 4096 borrows
         that structure and swaps the system. Where Richter used arithmetic and slips of paper,
         this uses a market. Nobody picks the colours here either. They are produced by
-        thousands of people trading, none of whom can see what they are painting.</p>
+        people trading, none of whom can see what they are painting.</p>
         <p>Richter was the hand that held the brush while a system decided the colours. We are
         not even the hand. The market is the brush and every trade is a stroke. We built the
         instrument and let go of it. The letting go is the point.</p>
@@ -515,102 +528,36 @@ level  255  202  153  110  71   38   13   0</pre>
       </section>
       <section class="leaf" id="bro-visit">
         <h4>VISIT</h4>
-        <h3>Your pixels</h3>
+        <h3>What’s on now</h3>
         <figure class="paste r1">
-          <div class="sheetgrid">
-            <img src="cake-eotw.png" alt="" loading="lazy"><img src="cake-cowboy.jpg" alt="" loading="lazy"><img src="cake-rainbow.jpg" alt="" loading="lazy">
-            <img src="dt-carpediem.png" alt="" loading="lazy"><img src="dt-killer89.png" alt="" loading="lazy"><img src="dt-lonelyspeck.png" alt="" loading="lazy">
-            <img src="lord-demon.jpg" alt="" loading="lazy"><img src="lord-orangeman.jpg" alt="" loading="lazy"><img src="nts-notthesame.png" alt="" loading="lazy">
+          <div class="sheetgrid sm">
+            <div><img src="sm-aunt-01.jpg" alt="Red Punch" loading="lazy"><span>Red Punch</span></div>
+            <div><img src="sm-aunt-02.jpg" alt="Easter Morning" loading="lazy"><span>Easter Morning</span></div>
+            <div><img src="sm-aunt-03.jpg" alt="Last Quarter" loading="lazy"><span>Last Quarter</span></div>
+            <div><img src="sm-aunt-04.jpg" alt="Now We’re Dancing" loading="lazy"><span>Now We’re Dancing</span></div>
+            <div><img src="sm-aunt-05.jpg" alt="Learner’s Permit" loading="lazy"><span>Learner’s Permit</span></div>
+            <div><img src="sm-aunt-06.jpg" alt="Tending the Flag" loading="lazy"><span>Tending the Flag</span></div>
+            <div><img src="sm-aunt-07.jpg" alt="Three Fours" loading="lazy"><span>Three Fours</span></div>
+            <div><img src="sm-aunt-08.jpg" alt="The Greenskeeper" loading="lazy"><span>The Greenskeeper</span></div>
+            <div><img src="sm-aunt-09.jpg" alt="Brain Freeze" loading="lazy"><span>Brain Freeze</span></div>
+            <div><img src="sm-aunt-10.jpg" alt="Holy Mackerel" loading="lazy"><span>Holy Mackerel</span></div>
+            <div><img src="sm-aunt-11.jpg" alt="Golf Channel" loading="lazy"><span>Golf Channel</span></div>
+            <div><img src="sm-aunt-12.jpg" alt="Practice Green" loading="lazy"><span>Practice Green</span></div>
+            <div><img src="sm-aunt-13.jpg" alt="Splash Zone" loading="lazy"><span>Splash Zone</span></div>
+            <div><img src="sm-aunt-14.jpg" alt="Downhill" loading="lazy"><span>Downhill</span></div>
+            <div><img src="sm-aunt-15.jpg" alt="Hall of Fame" loading="lazy"><span>Hall of Fame</span></div>
+            <div><img src="sm-aunt-16.jpg" alt="Peekaboo" loading="lazy"><span>Peekaboo</span></div>
+            <div><img src="sm-aunt-17.jpg" alt="The Trophy" loading="lazy"><span>The Trophy</span></div>
+            <div><img src="sm-aunt-18.jpg" alt="Lost and Found" loading="lazy"><span>Lost and Found</span></div>
           </div>
-          <figcaption class="cap">THE COLLABORATIONS · HUNG ON THESE WALLS</figcaption>
+          <figcaption class="cap">SUNDAY MORNINGS WITH MY AUNT · ON THE WALL NOW</figcaption>
         </figure>
         <p>Minting is open at the kiosk beside the canvas. The auction opens only when the
         last sale happens. The roped piece on the charcoal wall is waiting for it.</p>
       </section>
     </div>
-    <!-- the SHOW brochure: same pamphlet, a second set of leaves swapped in by setBroMode('show').
-         One leaf per artist plus the show and the visit. No dashes, gallery voice. -->
-    <div class="leaves" id="showLeaves" style="display:none">
-      <div class="leaf">
-        <h4>THE SHOW</h4>
-        <h3>System Obeyed vs System Broken</h3>
-        <p>A group exhibition. Work that follows the machine to its final state, beside work
-        that breaks it. Generative art that obeys its rules, and glitch art that tears them
-        apart, shown in a gallery you can walk through.</p>
-        <p class="mono dim">opening this october</p>
-      </div>
-      <div class="leaf">
-        <h4>THE BROKEN SIDE</h4>
-        <h3>Ashish</h3>
-        <p class="mono" style="margin:-4px 0 12px;font-size:11px;letter-spacing:.12em"><a href="https://x.com/ashishmode" target="_blank" rel="noopener" style="color:#84847c">@ashishmode</a></p>
-        <figure class="paste r1"><video src="ashish-devour.mp4" poster="ashish-devour-still.jpg" aria-label="To Live is To Devour Others, Ashish" loop muted playsinline preload="none"></video>
-          <figcaption class="cap">TO LIVE IS TO DEVOUR OTHERS · 1/1</figcaption></figure>
-        <p>Ashish is a glitch artist who works figuratively. For this show he moved into a
-        register different from the pieces people know him for.</p>
-        <figure class="paste r2"><video src="ashish-dopamine.mp4" poster="ashish-dopamine-still.jpg" aria-label="Dopamine Overdose, Ashish" loop muted playsinline preload="none"></video>
-          <figcaption class="cap">DOPAMINE OVERDOSE · PATRON EDITION</figcaption></figure>
-        <p>In his work, everything gets devoured. People by their screens, by their work, by
-        each other. The image gets devoured the same way, its surface eaten by dither and
-        noise. That is the broken side, where a machine failing becomes a language.</p>
-        <p class="mono">"I pour my heart into every piece I create, and I'm willing to wait
-        for the right eyes to find my work. Art doesn't need to be rushed, it finds who it's
-        meant for."</p>
-      </div>
-      <div class="leaf">
-        <h4>THE BROKEN SIDE</h4>
-        <h3>hmm.labs</h3>
-        <p class="mono" style="margin:-4px 0 12px;font-size:11px;letter-spacing:.12em"><a href="https://x.com/00bzy" target="_blank" rel="noopener" style="color:#84847c">@00bzy</a></p>
-        <figure class="paste r1"><video src="hmm-heviilance-bro.mp4" poster="hmm-heviilance-still.jpg" aria-label="Heviilancẽ, hmm.labs" loop muted playsinline preload="none"></video>
-          <figcaption class="cap">HEVIILANCẼ · 1/1</figcaption></figure>
-        <p>hmm.labs is a glitch artist. They work in stills and gifs like a lot of the space,
-        but they also build short form video with sound, which far fewer people do. Their work
-        has lived on Tezos and still does, and this is one of the first times it touches
-        Ethereum.</p>
-        <figure class="paste r2"><video src="hmm-brokenform-bro.mp4" poster="hmm-brokenform-still.jpg" aria-label="Broken Form, hmm.labs" loop muted playsinline preload="none"></video>
-          <figcaption class="cap">BROKEN FORM · PATRON EDITION</figcaption></figure>
-        <p>On the broken side, the machine does not distort the figure so much as consume it,
-        until what is left is only signal.</p>
-        <p class="mono">"the roar of the atmosphere within an ego exposed to digitalization…
-        memories dissolving into fragmented signals and layers of noise, where emotion,
-        identity, and technology merge into an unstable landscape of the self."</p>
-      </div>
-      <div class="leaf">
-        <h4>THE OBEYED SIDE</h4>
-        <h3>Andrew Mitchell</h3>
-        <p class="mono" style="margin:-4px 0 12px;font-size:11px;letter-spacing:.12em"><a href="https://x.com/4ndrew_mitchell" target="_blank" rel="noopener" style="color:#84847c">@4ndrew_mitchell</a></p>
-        <!-- ANDREW WRITE-UP, pending his tweaks: when he sends edits, swap the <p> blocks below verbatim -->
-        <figure class="paste r1"><img src="sm-118.jpg" alt="Sky Meadow 118, Andrew Mitchell" loading="lazy">
-          <figcaption class="cap">SKY MEADOW 118 · ONE OF TWO IN THE RAFFLE</figcaption></figure>
-        <p>Andrew Mitchell is a generative artist. He writes the code and the work draws
-        itself, building in real time until it settles into a final, still image. He's been
-        working on-chain for years, from Primera to Sky Meadow, and studied computer science
-        at the University of Virginia.</p>
-        <figure class="paste r2"><img src="sm-98.jpg" alt="Sky Meadow 98, Andrew Mitchell" loading="lazy">
-          <figcaption class="cap">SKY MEADOW 98 · IN THE SHOW</figcaption></figure>
-        <p>Sky Meadow, from 2022, is named after a place in the heart of Virginia. Each one
-        starts from a seed and builds itself into a field, the code following its own rules
-        all the way to somewhere calm. That's the obeyed side of this show. Not the machine
-        breaking, but the machine followed home.</p>
-        <figure class="paste r1"><img src="sm-535.jpg" alt="Sky Meadow 535, Andrew Mitchell" loading="lazy">
-          <figcaption class="cap">SKY MEADOW 535 · IN THE SHOW</figcaption></figure>
-        <p>For the show he picked a set of meadows that feel like late summer and the harvest
-        moon. Two of them go to collectors by raffle, drawn from everyone who shows up, and
-        anyone who signs the guestbook leaves with Sunset, a free edition from Andrew.</p>
-        <!-- quote removed at Andrew's request 2026-10-07; the write-up above is his approved final -->
-        <!-- TODO: add Sunset + the second raffle meadow's image once Andrew sends the files -->
-      </div>
-      <div class="leaf">
-        <h4>VISITING</h4>
-        <p>The exhibition opens this October in the 4096 gallery, a room you can walk
-        through.</p>
-        <p>The auction pieces open at 0 and run 24 hours each. Every bid in the final minutes
-        adds time, so a piece ends when the bidding ends.</p>
-        <p>A free patron edition is minted to everyone who signs the guestbook in the room
-        during the show.</p>
-        <p class="mono dim">one system. what it makes when it follows the rules, and what it
-        makes when it breaks.</p>
-      </div>
-    </div>
+
+    
   </div>
 </div>
 <div id="hint">WASD / ARROWS TO MOVE&nbsp;&nbsp;·&nbsp;&nbsp;MOVE MOUSE TO LOOK&nbsp;&nbsp;·&nbsp;&nbsp;ESC TO RELEASE</div>
@@ -655,7 +602,6 @@ body.clean:not(.touch) #sticks { display: none !important; }
     <button class="x" id="gbx">×</button>
     <h2>THE GUESTBOOK</h2>
     <div id="gbbody">
-    <p class="lede">The guestbook opens when the show does. Come back this October, sign it in the room, and the patron edition is yours.</p>
     </div>
   </div>
 </div>
@@ -684,6 +630,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { crowd } from './visitors.js';
 // ---- BAKED LIGHT overlays ----------------------------------------------------
 // The 13 RectAreaLights + 6 bay SpotLights were static, yet cost every pixel every
 // frame (measured: they + AA took the user's Mac to 14fps). Their pools are now
@@ -755,7 +702,8 @@ async function readMinted() {
   return null;
 }
 
-const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: location.search.includes('film') });
+const DIAL = new URLSearchParams(DEBUG ? location.search : '');   // ?debug&q=2&aa=4 : try a sharpness by hand
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: DIAL.get('ca') === '1', preserveDrawingBuffer: location.search.includes('film') });
 renderer.setSize(innerWidth, innerHeight);
 // QUALITY is the one render-resolution knob. The governor below only ever LOWERS it,
 // so weak devices settle smooth and it never oscillates. Touch starts lighter.
@@ -769,7 +717,10 @@ renderer.setSize(innerWidth, innerHeight);
 // 2.0 native was tried: crisp but ~doubled the pixel cost and the 13-light scene became
 // unusable on the user's own Mac. 1.5 + MSAA is the ceiling until the lighting is baked —
 // the lights are the real budget, not the resolution. (Bake = the actual fix, planned.)
-const QUALITY = Math.min(devicePixelRatio, 1.5);
+// full sharpness first (phones have 3 dots to a point, so they go to 2.5), held to about five million dots so a huge monitor
+// does not drown. a device that cannot keep up steps down, never below the 1.5 everyone used to get. it never steps back up, so it cannot flicker.
+const Q_FLOOR = Math.min(devicePixelRatio, 1.5);
+let QUALITY = Math.min(devicePixelRatio, +DIAL.get('q') || Math.max(1.5, Math.min(IS_TOUCH ? 2.5 : 2, Math.sqrt(5.2e6 / (innerWidth * innerHeight)))));
 renderer.setPixelRatio(QUALITY);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -784,48 +735,47 @@ const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.05, 1
 camera.position.set(0, 1.6, 15);   // spawn just inside the door, looking down the long axis at the hero
 // portrait's narrow horizontal FOV made the threshold panel's edge bisect the first
 // view. A step right keeps the panel-arc on desktop and opens the room on phones.
-if (innerHeight > innerWidth) camera.position.x = 1.1;
+if (innerHeight > innerWidth) { camera.position.set(5, 1.6, 14.2); camera.lookAt(-6.3, 1.9, -11); }   // a phone sees about 40 degrees: from here that holds the canvas, the swing and the desk
 
 // ---- procedural wood ----
 function woodTexture() {
-  // 1024² tile at repeat 4×4 (was 512² at 7×6): 16 visible repeats instead of 42, and the
-  // giveaway that exposed the tiling — three HIGH-contrast end-joints per lane — becomes
-  // six SOFT ones, so the eye can't lock onto the pattern at grazing angles. Per-plank
-  // tone spread widened and the old contrast-flattening wash halved: the floor gets its
-  // depth back instead of reading as one flat brown sheet.
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
-  const g = c.getContext('2d');
-  g.fillStyle = '#b07d47'; g.fillRect(0, 0, 1024, 1024);
-  const planks = 8, ph = 1024 / planks;
-  for (let i = 0; i < planks; i++) {
-    const y = i * ph, base = 100 + Math.floor(Math.random() * 62);
-    g.fillStyle = `rgb(${base + 60},${base + 18},${base - 30})`; g.fillRect(0, y, 1024, ph - 3);
-    for (let s = 0; s < 40; s++) {
-      const gy = y + 4 + Math.random() * (ph - 8);
-      g.strokeStyle = `rgba(60,38,18,${0.05 + Math.random() * 0.13})`; g.lineWidth = 0.6 + Math.random() * 1.2;
-      g.beginPath(); g.moveTo(0, gy);
-      g.bezierCurveTo(340, gy + (Math.random() * 10 - 5), 680, gy + (Math.random() * 10 - 5), 1024, gy); g.stroke();
+  // planks about 24cm wide, running from the door to the canvas. the old ones came out a metre wide and
+  // ran across the room, which is what made the floor read as stripes. tones stay close together.
+  const S = IS_TOUCH ? 1024 : 2048, N = 28, pw = S / N, k = S / 2048;
+  const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
+  let seed = 4096; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < N; i++) {
+    const x = i * pw, cuts = [0.24 + rnd() * 0.18, 0.58 + rnd() * 0.18, 1], off = rnd(); let was = 0;
+    const lane = cuts.map(q => { const o = { a: (was + off) * S, len: (q - was) * S, v: (rnd() - 0.5) * 20, w: (rnd() - 0.5) * 6, s: (rnd() * 1e6 | 0) + 1 }; was = q; return o; });
+    for (const o of lane.concat(lane.map(q => ({ ...q, a: q.a - S })))) {   // each board is drawn again one tile up, so the pattern joins itself
+      let y0 = o.a; const len = o.len, v = o.v, w = o.w; if (y0 > S || y0 + len < 0) continue; seed = o.s;
+      g.fillStyle = `rgb(${186 + v + w | 0},${145 + v | 0},${103 + v - w | 0})`; g.fillRect(x, y0, pw, len);
+      g.save(); g.beginPath(); g.rect(x, y0, pw, len); g.clip();
+      for (let s = 0; s < 26; s++) {
+        const gx = x + rnd() * pw, a = 0.035 + rnd() * 0.07, d = (rnd() - 0.5) * 7 * k;
+        g.strokeStyle = rnd() < 0.72 ? `rgba(70,44,22,${a})` : `rgba(214,178,132,${a})`; g.lineWidth = (0.6 + rnd() * 1.8) * k;
+        g.beginPath(); g.moveTo(gx, y0); g.bezierCurveTo(gx + d, y0 + len * 0.33, gx - d, y0 + len * 0.66, gx + d * 0.4, y0 + len); g.stroke();
+      }
+      g.restore(); g.fillStyle = 'rgba(38,24,12,.42)'; g.fillRect(x, y0 + len - 1.6 * k, pw, 1.6 * k);
     }
-    g.fillStyle = 'rgba(40,24,10,0.5)'; g.fillRect(0, y + ph - 3, 1024, 3);
-    for (let j = 0; j < 6; j++) {                       // plank end-joints so lanes don't run forever
-      g.fillStyle = `rgba(40,24,10,${0.22 + Math.random() * 0.18})`; g.fillRect(Math.random() * 1024, y, 2.5, ph - 3);
-    }
+    seed = 7919 * (i + 3);
+    g.fillStyle = 'rgba(38,24,12,.40)'; g.fillRect(x, 0, 1.7 * k, S); g.fillStyle = 'rgba(255,226,184,.07)'; g.fillRect(x + 1.7 * k, 0, 1.6 * k, S);
   }
-  g.fillStyle = 'rgba(232,224,210,0.07)'; g.fillRect(0, 0, 1024, 1024);   // calm the contrast — gently now
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(4, 4); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  t.repeat.set(RW / 6.7, RD / 6.7); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
 }
 
-const wallMat = new THREE.MeshStandardMaterial({ color: 0xefede7, roughness: 0.94 });
+const wallMat = new THREE.MeshStandardMaterial({ color: 0xf1ebdf, roughness: 0.94, emissive: 0xf1e6d2, emissiveIntensity: 0.16 });
 // soft contact shadow — the visitor-figure disc, made reusable. Grounds furniture that
 // otherwise floats: real shadowMap light comes from one angle only, so bases read lifted.
-function contactShadow(parent, x, z, r, sx = 1, sz = 1, op = 0.13) {
-  const s = new THREE.Mesh(new THREE.CircleGeometry(r, 20),
-    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: op, depthWrite: false }));
+const softSpot = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), q = g.createRadialGradient(64, 64, 6, 64, 64, 64); q.addColorStop(0, 'rgba(0,0,0,1)'); q.addColorStop(.55, 'rgba(0,0,0,.62)'); q.addColorStop(.8, 'rgba(0,0,0,.2)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+function contactShadow(parent, x, z, r, sx = 1, sz = 1, op = 0.13) {   // soft edged: the flat disc drew a visible ring on the wood
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(r * 2.5, r * 2.5),
+    new THREE.MeshBasicMaterial({ map: softSpot, transparent: true, opacity: Math.min(1, op * 2.6), depthWrite: false }));
   s.rotation.x = -Math.PI / 2; s.scale.set(sx, sz, 1); s.position.set(x, 0.012, z);
   parent.add(s); return s;
 }
-const ceilMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: 1.0, emissive: 0xf0eee8, emissiveIntensity: 0.09 });
+const ceilMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: 1.0, emissive: 0xf3ebdc, emissiveIntensity: 0.22 });
 
 // floor: SOLID wood, no mirror pass. The Reflector's low-res reflections were already on
 // record crawling the floor as pale ghost shapes, and view-dependent crawl only shows in
@@ -833,7 +783,7 @@ const ceilMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: 1.0
 // invisible under 98.8%-opaque wood anyway, so this removes the cause (and a whole
 // scene re-render per frame) instead of dimming the symptom further.
 const woodTop = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD),
-  new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.9, metalness: 0.0 }));
+  new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.62, metalness: 0.0 }));
 woodTop.rotation.x = -Math.PI / 2; woodTop.position.y = 0.001; woodTop.receiveShadow = true; scene.add(woodTop);
 // BAKED floor light: hero's warm pool, the skylight's cool wash, the door's daylight spill
 {
@@ -986,7 +936,41 @@ function stepCove(dt) {
   const lintel = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.12, 0.22), caseMat);
   lintel.position.set(0, 2.56, RD / 2 - 0.02); scene.add(lintel);
 }
-wall(RD, RH, -RW / 2, RH / 2, 0, Math.PI / 2); wall(RD, RH, RW / 2, RH / 2, 0, -Math.PI / 2);
+// the two long walls carry their own light. every can above the art is solved onto the wall once (distance, angle,
+// cone) and baked into one small texture, so the light falls where a can really points and costs nothing per frame.
+const CANS = [], PAINT = { left: [1.0, 0.925, 0.80], right: [0.058, 0.131, 0.087], panel: [0.200, 0.036, 0.027] };
+const sideWall = { '-1': new THREE.MeshBasicMaterial({ color: 0xb9b2a4 }), '1': new THREE.MeshBasicMaterial({ color: 0x23392d }) };
+wall(RD, RH, -RW / 2, RH / 2, 0, Math.PI / 2, sideWall[-1]); wall(RD, RH, RW / 2, RH / 2, 0, -Math.PI / 2, sideWall[1]);
+// the surface itself: a small height field, lit from above, that tiles. plaster, brushed limewash or woven linen
+function surface(kind, metres, w, hgt) {
+  const N = 512, H = new Float32Array(N * N), T = new Float32Array(N * N).fill(1); let sd = { plaster: 11, lime: 23, linen: 37 }[kind]; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const noise = (px, py, amp, to) => { const g = new Float32Array(px * py).map(() => rnd() - 0.5), sm = t => t * t * (3 - 2 * t); for (let y = 0; y < N; y++) { const v = y / N * py, y0 = v | 0, fy = sm(v - y0), y1 = (y0 + 1) % py; for (let x = 0; x < N; x++) { const u = x / N * px, x0 = u | 0, fx = sm(u - x0), x1 = (x0 + 1) % px, a = g[y0 * px + x0], b = g[y0 * px + x1], c = g[y1 * px + x0], d = g[y1 * px + x1]; to[y * N + x] += amp * (a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy); } } };
+  if (kind === 'plaster') { noise(5, 4, 1.6, H); noise(14, 9, 1.2, H); noise(40, 30, 0.75, H); noise(110, 90, 0.42, H); noise(250, 250, 0.20, H); noise(4, 4, 0.05, T); }
+  else if (kind === 'lime') {   // limewash goes on in short crossing strokes and dries cloudy. straight up-and-down streaks read as plaid
+    noise(4, 3, 0.13, T); noise(9, 8, 0.08, T); noise(20, 18, 0.05, T); noise(60, 60, 0.35, H); noise(200, 200, 0.22, H);
+    for (let q = 0; q < 760; q++) { const cx = rnd() * N, cy = rnd() * N, th = (rnd() < 0.5 ? 1 : -1) * (0.45 + rnd() * 0.75), len = 34 + rnd() * 52, wd = 7 + rnd() * 9, amp = (rnd() - 0.5) * 0.058, ca = Math.cos(th), sa = Math.sin(th), bow = (rnd() - 0.5) * 12, br = Array.from({ length: 40 }, () => 0.55 + rnd() * 0.9);
+      for (let u = -len; u <= len; u++) { const f = u / len, fade = Math.min(1, (1 - Math.abs(f)) * 3.2); for (let v = -wd; v <= wd; v++) { const o = v + bow * f * f, x = (Math.round(cx + u * ca - o * sa) % N + N) % N, y = (Math.round(cy + u * sa + o * ca) % N + N) % N, a = amp * fade * br[(v + wd) | 0] * (1 - Math.pow(Math.abs(v) / wd, 4)); T[y * N + x] += a; H[y * N + x] += a * 2.2; } } } }
+  else { const n = 128, vx = Array.from({ length: n }, () => [0.72 + rnd() * 0.5, rnd()]), vy = Array.from({ length: n }, () => [0.72 + rnd() * 0.5, rnd()]);   // over, under, with the uneven threads linen has
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = x >> 2, j = y >> 2, fx = (x & 3) / 3 - 0.5, fy = (y & 3) / 3 - 0.5, over = (i + j) & 1, A = vx[i], B = vy[j]; H[y * N + x] = over ? A[0] * (1 - 2.4 * fx * fx) * 1.5 : B[0] * (1 - 2.4 * fy * fy) * 1.5; T[y * N + x] = 0.90 + 0.20 * ((over ? A[1] : B[1]) - 0.5) + (over ? 0.05 : -0.05); }
+    noise(6, 5, 0.12, T); noise(16, 128, 0.12, T); noise(128, 14, 0.12, T); }
+  const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), im = g.createImageData(N, N), k = { plaster: 26, lime: 15, linen: 15 }[kind];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const up = H[((y + N - 1) % N) * N + x], dn = H[((y + 1) % N) * N + x], lf = H[y * N + (x + N - 1) % N], v = 226 * T[y * N + x] + k * ((dn - up) * -1.0 + (H[y * N + x] - lf) * 0.35), o = (y * N + x) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = Math.max(0, Math.min(255, v)); im.data[o + 3] = 255; }
+  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(w / metres, hgt / metres); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function paintWall(m, kind, metres, w, hgt, rgb, light) { m.map = surface(kind, metres, w, hgt); m.color.setRGB(rgb[0] * 1.28, rgb[1] * 1.28, rgb[2] * 1.28); m.lightMap = light; m.lightMapIntensity = Math.PI * 1.25; m.needsUpdate = true; }
+function bakeLight(side, zc, w, hgt, inset, amb = 0.36) {   // light only, 0.8 = full. the paint is multiplied in by the material
+  const W = Math.min(1024, Math.round(w * 30)), H = Math.round(hgt * 30), c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), im = g.createImageData(W, H), d = im.data, cans = CANS.filter(k => Math.sign(k.tx) === side).map(k => {
+    const D = RW / 2 - Math.abs(k.px) - inset, vy = k.ty - (RH - 0.18), vz = k.tz - k.pz, L = Math.hypot(D, vy, vz); return { D, y: RH - 0.18, z: k.pz, a: [D / L, vy / L, vz / L], n: L * L * L / D }; });
+  const enc = v => 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055), full = w > 20;
+  for (let j = 0; j < H; j++) { const y = hgt * (1 - (j + 0.5) / H);
+    for (let i = 0; i < W; i++) { const s = w * ((i + 0.5) / W - 0.5), z = zc + (side === -1 ? -s : s); let e = 0;
+      for (const k of cans) { const dy = y - k.y, dz = z - k.z; if (dz > 5 || dz < -5) continue; const L = Math.hypot(k.D, dy, dz), co = (k.D * k.a[0] + dy * k.a[1] + dz * k.a[2]) / L, an = Math.acos(Math.min(1, co)); e += Math.exp(-Math.pow(an / 0.40, 2.4)) * k.D / (L * L * L) * k.n; }
+      let L0 = amb * (0.86 + 0.20 * y / RH) + 0.60 * (1 - Math.exp(-e * 0.95));
+      if (full) { const q = Math.min(z + RD / 2, RD / 2 - z); L0 *= 1 - 0.30 * Math.exp(-q / 0.9); } L0 *= (1 - 0.22 * Math.exp(-y / 0.35)) * (1 - 0.20 * Math.exp(-(RH - y) / 0.4));
+      const o = (j * W + i) * 4, nz = (Math.random() - 0.5) * 2.2, warm = Math.min(1, e); d[o] = enc(Math.min(1, 0.8 * L0 * (1 + 0.05 * warm))) + nz; d[o + 1] = enc(Math.min(1, 0.8 * L0)) + nz; d[o + 2] = enc(Math.min(1, 0.8 * L0 * (1 - 0.07 * warm))) + nz; d[o + 3] = 255; } }
+  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
 
 // baseboard + ceiling reveal: walls used to meet floor and ceiling with no transition, so
 // they read pasted-on. A low skirting grounds every wall; a thin recessed shadow line at the
@@ -1002,7 +986,7 @@ wall(RD, RH, -RW / 2, RH / 2, 0, Math.PI / 2); wall(RD, RH, RW / 2, RH / 2, 0, -
     { len: RW, x: 0, z: -RD / 2 + IN, ry: 0, mat: skirtDarkMat },      // back / charcoal
     { len: RW, x: 0, z: RD / 2 - IN, ry: Math.PI, mat: skirtMat },     // spawn / door
     { len: RD, x: -RW / 2 + IN, z: 0, ry: Math.PI / 2, mat: skirtMat },   // left
-    { len: RD, x: RW / 2 - IN, z: 0, ry: -Math.PI / 2, mat: skirtMat },   // right
+    { len: RD, x: RW / 2 - IN, z: 0, ry: -Math.PI / 2, mat: new THREE.MeshStandardMaterial({ color: 0x1d3026, roughness: 0.8 }) },   // right, painted with its wall
   ];
   runs.forEach(r => {
     const s = new THREE.Mesh(new THREE.BoxGeometry(r.len, SK, 0.05), r.mat);
@@ -1025,7 +1009,7 @@ new RGBELoader().load('studio_small_08_1k.hdr', hdr => {
   hdr.dispose(); pmrem.dispose();
   ambient.intensity = 0.22; hemi.intensity = 0.14;
   scene.traverse(o => { if (o.isMesh && o.material && 'envMapIntensity' in o.material) { o.material.envMapIntensity = 0.55; o.material.needsUpdate = true; } });
-  woodTop.material.envMapIntensity = 0.12;
+  woodTop.material.envMapIntensity = 0.26;
   markReady();
 }, undefined, () => { markReady(); });   // proceed even if the HDRI 404s
 // the room fades up when you ENTER (arrival), not on load — the paper overlay hides load anyway.
@@ -1055,6 +1039,7 @@ for (const sx of [-1, 1]) {
 }
 function aimedSpot(tx, ty, tz, px, pz, intensity = 48, lit = true) {
   const py = RH - 0.18;
+  CANS.push({ tx, ty, tz, px, pz });
   const grp = new THREE.Group(); grp.position.set(px, py, pz);
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.32, 18), fixtureMat);
   const lens = new THREE.Mesh(new THREE.CircleGeometry(0.085, 18),
@@ -1716,7 +1701,7 @@ function stepSign() {                                      // called from animat
   const now = performance.now();
   if (now - signLast < 45) return;                         // ~22fps updates (glitch flips every other = ~11fps):
   signLast = now;                                          // reads as intentional flicker, and mouse-look near
-  SIGN.draw(); if (SIGN.tex) SIGN.tex.needsUpdate = true;  // spawn stops paying the per-pixel bill every frame
+  if (!SIGN.tex) return; SIGN.draw(); SIGN.tex.needsUpdate = true;  // spawn stops paying the per-pixel bill every frame
 }
 
 // ---- THRESHOLD: freestanding intro panel just inside the door ----
@@ -1724,46 +1709,14 @@ function stepSign() {                                      // called from animat
 // enter → read the placard → step around it → the hero wall reveals. Offset left of the
 // axis so a sliver of the hero teases past its right edge from spawn (panel spans
 // x -2.3..0.1 at z 11.5; the hero's right edge sightline passes at x≈+0.28).
-const threshold = new THREE.Group(); threshold.position.set(-1.1, 0, 11.5); scene.add(threshold);
-{
-  const panel = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.0, 0.18), heroWallMat);   // same charcoal as the hero wall
-  panel.position.y = 1.5; panel.castShadow = true; panel.receiveShadow = true; threshold.add(panel);
-  const foot = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.06, 0.4),
-    new THREE.MeshStandardMaterial({ color: 0x1a1a1e, roughness: 0.6, metalness: 0.3 }));
-  foot.position.y = 0.03; threshold.add(foot);
-  // the SHOW SIGN on the door-facing side — the live title-card end state (see SIGN above).
-  // The "4096 / A CANVAS PAINTED BY ITS MARKET" paper placard steps aside for the show;
-  // it returns when the show is over (git holds it).
-  const tt = new THREE.CanvasTexture(SIGN.canvas); tt.colorSpace = THREE.SRGBColorSpace; tt.anisotropy = 4;
-  SIGN.tex = tt;
-  const placard = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7),
-    // color multiplier dulls the near-white paper below the bloom threshold —
-    // without it the placard bloomed into a lightbox halo regardless of spot intensity
-    new THREE.MeshStandardMaterial({ map: tt, color: 0xc9c7c0, roughness: 0.9 }));
-  placard.position.set(0, 1.7, 0.096); threshold.add(placard);   // faces the door (+z)
-  // the back (-z, faced when leaving) was a blank black slab — a small etched colophon
-  const bc = document.createElement('canvas'); bc.width = 512; bc.height = 128; const bg = bc.getContext('2d');
-  const drawBack = () => {
-    bg.clearRect(0, 0, 512, 128);
-    bg.textAlign = 'center'; bg.fillStyle = '#4a4a50';
-    bg.font = '400 30px "Libre Baskerville", Georgia, serif'; bg.fillText('4096', 256, 54);
-    bg.fillStyle = '#3a3a40'; bg.font = '400 18px "IBM Plex Mono", monospace'; bg.letterSpacing = '3px';
-    bg.fillText('FOURZERONINESIX.XYZ', 256, 92); bg.letterSpacing = '0px';
-  };
-  drawBack();
-  const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; bt.anisotropy = 4;
-  document.fonts.ready.then(() => { drawBack(); bt.needsUpdate = true; });
-  const backPlate = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.275),
-    new THREE.MeshStandardMaterial({ map: bt, transparent: true, roughness: 0.9 }));
-  backPlate.position.set(0, 1.7, -0.096); backPlate.rotation.y = Math.PI; threshold.add(backPlate);   // faces into the room (-z)
-  // its own quiet light from above
-  // gentle: at intensity 5 the near-white placard read as a backlit lightbox, not lit paper
-  const tSpot = new THREE.SpotLight(0xfff2e2, 1.3, 8, Math.PI / 6, 0.7, 1.2);
-  tSpot.position.set(-1.1, RH - 0.2, 13.2); tSpot.target.position.set(-1.1, 1.6, 11.6);
-  scene.add(tSpot, tSpot.target);
-}
-
 // ---- bench ----
+const inkReady = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r)).then(() => Promise.all([document.fonts.load('400 40px "Libre Baskerville"'), document.fonts.load('400 20px "IBM Plex Mono"')])).catch(() => {});   // wait for the stylesheet, then ask for the upright face by name: asked any earlier, load() answers with nothing and the wall lettering stays in the italic
+function skyGlass(w, d, y) {   // the lid mirrors the skylight above it, faintly: panes and bars, soft at the ends
+  const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d'); g.save(); g.translate(64, 128); g.rotate(-0.10); g.filter = 'blur(2px)'; g.fillStyle = 'rgba(226,238,248,.30)'; for (let k = -3; k <= 3; k++) { g.fillRect(-30, k * 44 - 20, 27, 40); g.fillRect(3, k * 44 - 20, 27, 40); } g.restore();
+  g.globalCompositeOperation = 'destination-in'; const q = g.createLinearGradient(0, 0, 0, 256); q.addColorStop(0, 'rgba(0,0,0,.95)'); q.addColorStop(.6, 'rgba(0,0,0,.40)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 256);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, opacity: 0.55 })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.renderOrder = 4; return m;
+}
+const golfCase = {};   // filled when the case is built
 // centre spine: two benches + a long low vitrine down the room's axis, so the middle
 // has a path and a purpose instead of a void
 const oakMat = new THREE.MeshStandardMaterial({ color: 0xa8845c, roughness: 0.55, metalness: 0.05 });
@@ -1781,14 +1734,8 @@ function bench(x, z, ry = 0, look) {
     leg.position.set(lx, 0.21, lz); leg.castShadow = true; b.add(leg);
   });
 }
-bench(0, -9, 0, [0, 2.6, -16.94]); bench(12.6, 0, Math.PI / 2, [15.94, 2.2, 0]);   // second bench faces the right-wall bay
-contactShadow(scene, 0, -9, 1.0, 1.35, 0.5); contactShadow(scene, 12.6, 0, 1.0, 0.5, 1.35);
-{ // one paddle left on the right-wall bench, mid-viewing — the human trace by Ashish's wall
-  const lone = makePaddle('12');
-  lone.rotation.x = -Math.PI / 2; lone.rotation.z = 0.4;
-  lone.position.set(12.62, 0.492, -0.82);                    // near the seat's end (bench runs along z here)
-  scene.add(lone);
-}
+bench(0, -9, 0, [0, 2.6, -16.94]); bench(9.6, 1.6, Math.PI / 2, [15.94, 2.2, 1.6]);   // second bench faces the right-wall bay
+contactShadow(scene, 0, -9, 1.0, 1.35, 0.5); contactShadow(scene, 9.6, 1.6, 1.0, 0.5, 1.35);
 // trashcan by the door — an ARCHITECTURAL bin, not office furniture: a gently tapered
 // square steel monolith with a brass-framed recessed opening. The near-black inset reads
 // as depth without ever showing a gaping mouth; the brass echoes the stanchion caps.
@@ -1846,10 +1793,10 @@ function makePaddle(num) {
 // guest sign-in desk — the entrance's statement piece: a floating oak monolith with an
 // angled signing top, one brass line, and the open guestbook waiting. Interaction (the
 // actual onchain signing) wires in with the guestbook contract build; the book is tagged.
-let guestbookHit = null;   // the book's raycast target — declared out here so `interactives` (far below) can reach it
+let guestbookHit = null, notebookHit = null;   // the book's raycast target — declared out here so `interactives` (far below) can reach it
 {
-  const desk = new THREE.Group(); desk.position.set(3.4, 0, 14.4);
-  desk.rotation.y = -Math.PI / 2 + 0.15;   // right of the entry, facing the aisle, the bin at its door-side end
+  const desk = new THREE.Group(); desk.position.set(2.9, 0, 9.4);
+  desk.rotation.y = -0.34;   // right of the entry, facing the aisle, the bin at its door-side end
   scene.add(desk);
   const toe = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.08, 0.52), legMat);
   toe.position.y = 0.04; desk.add(toe);                                  // recessed toe-kick: the monolith floats
@@ -1889,7 +1836,7 @@ let guestbookHit = null;   // the book's raycast target — declared out here so
   ledge.position.set(0, 0.034, 0.285); top.add(ledge);                   // pen rest doubles as the book stop
   const book = new THREE.Group(); book.position.set(0, 0.045, 0.0); book.rotation.y = 0.05;
   book.userData.guestbook = true; top.add(book);                         // the future sign-in wires to THIS
-  // clickable NOW, honestly: opens the "come back this October" note, never a fake sign flow.
+  // opens the show book.
   // opacity-0 (NOT visible=false — the raycaster skips invisible objects) box over the book.
   guestbookHit = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.16, 0.42),
     new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
@@ -1901,21 +1848,24 @@ let guestbookHit = null;   // the book's raycast target — declared out here so
   const pageMat = new THREE.MeshStandardMaterial({ color: 0xf6f3ea, roughness: 0.95 });
   [-0.112, 0.112].forEach(px => { const pg = new THREE.Mesh(new THREE.BoxGeometry(0.215, 0.018, 0.31), pageMat);
     pg.position.set(px, 0.014, 0); book.add(pg); });
-  const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.002, 0.17),
-    new THREE.MeshStandardMaterial({ color: 0x8c3340, roughness: 0.7 }));
-  ribbon.position.set(0.14, 0.024, 0.06); book.add(ribbon);
-  // a loose fan of bidder paddles set down left of the book — children of the angled
-  // top so they rest ON the slab plane. Varied yaw + stagger: a hand of cards, not a stack.
-  [['04', -0.62, 0.10, 0.55], ['09', -0.52, 0.04, 0.25], ['17', -0.44, -0.03, -0.15], ['23', -0.55, -0.12, -0.55]]
-    .forEach(([n, px, pz, yaw], i) => {
-      const pad = makePaddle(n);
-      pad.rotation.x = -Math.PI / 2; pad.rotation.z = yaw;
-      pad.position.set(px, 0.033 + i * 0.013, pz);           // each a card-thickness higher: they overlap, not intersect
-      top.add(pad);
-    });
+  // a small notebook and a pencil: write to the house
+  const nb = new THREE.Group(); nb.position.set(0.56, 0.036, 0.02); nb.rotation.y = -0.16; top.add(nb);
+  const nbCover = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.016, 0.34), new THREE.MeshStandardMaterial({ color: 0x8c3340, roughness: 0.75 })); nb.add(nbCover);
+  const nbPage = new THREE.Mesh(new THREE.BoxGeometry(0.235, 0.012, 0.325), new THREE.MeshStandardMaterial({ color: 0xf6f3ea, roughness: 0.95 })); nbPage.position.set(0.004, 0.012, 0); nb.add(nbPage);
+  const nc = document.createElement('canvas'); nc.width = 256; nc.height = 352; const ng = nc.getContext('2d');
+  const drawNote = () => { ng.fillStyle = '#f6f3ea'; ng.fillRect(0, 0, 256, 352); ng.strokeStyle = 'rgba(60,80,110,.22)'; ng.lineWidth = 1.5; for (let y = 96; y < 340; y += 30) { ng.beginPath(); ng.moveTo(18, y); ng.lineTo(240, y); ng.stroke(); } ng.fillStyle = '#26241f'; ng.textAlign = 'center'; ng.font = 'italic 400 38px "Libre Baskerville", Georgia, serif'; ng.fillText('write to me', 128, 62); };
+  drawNote(); const nt = new THREE.CanvasTexture(nc); nt.colorSpace = THREE.SRGBColorSpace; nt.anisotropy = 8; document.fonts.ready.then(() => { drawNote(); nt.needsUpdate = true; });
+  const nbTop = new THREE.Mesh(new THREE.PlaneGeometry(0.232, 0.32), new THREE.MeshStandardMaterial({ map: nt, roughness: 0.95 })); nbTop.rotation.x = -Math.PI / 2; nbTop.position.set(0.004, 0.0185, 0); nb.add(nbTop);
+  const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.24, 8), new THREE.MeshStandardMaterial({ color: 0xb08432, roughness: 0.5 })); pen.rotation.set(Math.PI / 2, 0, 0.5); pen.position.set(0.17, 0.012, 0.02); nb.add(pen);
+  notebookHit = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.18, 0.56), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); notebookHit.position.set(0.56, 0.09, 0.02); notebookHit.userData.interactive = 'notebook'; top.add(notebookHit);
+  // the show book says what it is from standing height
+  const bc = document.createElement('canvas'); bc.width = 512; bc.height = 352; const bg = bc.getContext('2d');
+  const drawBook = () => { bg.fillStyle = '#f6f3ea'; bg.fillRect(0, 0, 512, 352); bg.fillStyle = 'rgba(0,0,0,.10)'; bg.fillRect(252, 0, 8, 352); bg.textAlign = 'center'; bg.fillStyle = '#26241f'; bg.font = '400 40px "Libre Baskerville", Georgia, serif'; bg.fillText('The', 384, 128); bg.fillText('show book', 384, 178); bg.fillStyle = '#8a867d'; bg.font = '400 17px "IBM Plex Mono", monospace'; bg.fillText('OPEN ME', 384, 232); bg.fillStyle = '#d8d3c6'; for (let y = 70; y < 300; y += 22) bg.fillRect(40, y, 150 + (y * 7) % 46, 3); };
+  drawBook(); const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; bt.anisotropy = 8; document.fonts.ready.then(() => { drawBook(); bt.needsUpdate = true; });
+  const bookTop = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.305), new THREE.MeshStandardMaterial({ map: bt, roughness: 0.95 })); bookTop.rotation.x = -Math.PI / 2; bookTop.position.set(0, 0.0245, 0); book.add(bookTop);
   contactShadow(desk, 0, 0, 1.0, 1.05, 0.5);
 }
-const vit = new THREE.Group(); vit.position.set(0, 0, -3); scene.add(vit);
+const vit = new THREE.Group(); vit.position.set(0, 0, -5.6); vit.rotation.y = -Math.PI / 2; scene.add(vit);   // lies across the room like the bench, cards toward whoever walks in, near the canvas it explains
 contactShadow(vit, 0, 0, 1.0, 0.72, 2.5);
 const vitBase = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.72, 4.6),
   new THREE.MeshStandardMaterial({ color: 0x232328, roughness: 0.6, metalness: 0.2 }));
@@ -1924,8 +1874,9 @@ const vitTop = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.06, 4.72), oakMat);
 vitTop.position.y = 0.75; vitTop.castShadow = true; vit.add(vitTop);
 // display case: glass cover + three mounted pixels, so it reads as a vitrine and not a bare counter
 const vitGlass = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.34, 4.5),
-  new THREE.MeshStandardMaterial({ color: 0xdfe6ee, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.22 }));   // 0.12 was invisible — the case read as open air
+  new THREE.MeshStandardMaterial({ color: 0xdfe6ee, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.13, depthWrite: false }));   // 0.22 washed the three colours out once the case turned to face the door. older note: 0.12 was invisible — the case read as open air
 vitGlass.position.y = 0.95; vit.add(vitGlass);
+vit.add(skyGlass(1.02, 4.48, 1.124));
 // glass gleam: thin bright edges along the case's top rim — the specular cue at a glance
 const gleamMat = new THREE.MeshBasicMaterial({ color: 0xfcfdff, transparent: true, opacity: 0.35 });
 for (const gx of [-0.52, 0.52]) {
@@ -1947,9 +1898,9 @@ function ruleCard(title, hex, l1, l2) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 [
-  [-1.5, 0xa02f1c, 'RED',   'how often it sells.',            'trade often'],
+  [ 1.5, 0xa02f1c, 'RED',   'how often it sells.',            'trade often'],
   [ 0,   0x2c6338, 'GREEN', 'how uneven the gaps are.',       'trade unpredictably'],
-  [ 1.5, 0x283a86, 'BLUE',  'longest unbroken hold.',         'out-hold everyone'],
+  [-1.5, 0x283a86, 'BLUE',  'longest unbroken hold.',         'out-hold everyone'],
 ].forEach(([pz, col, ti, a, b]) => {
   // cube and card sit SIDE BY SIDE along the case (z), not front/back (x) — from the
   // walkway the card was eclipsing the cube entirely, and the cube is the exhibit
@@ -1961,11 +1912,26 @@ function ruleCard(title, hex, l1, l2) {
   pix.position.set(0, 0.91, pz + 0.42); pix.rotation.y = 0.5; vit.add(pix);   // slight turn so two faces catch light
   const cardMat = new THREE.MeshStandardMaterial({ map: ruleCard(ti, '#' + col.toString(16).padStart(6, '0'), a, b), roughness: 0.9 });
   const card = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.281), cardMat);
-  card.position.set(0.1, 0.86, pz - 0.28);
+  card.scale.setScalar(1.18); card.position.set(0.1, 0.945, pz - 0.28);   // 0.86 sank the bottom line of every card into the case
   card.rotation.y = Math.PI / 2; card.rotateX(-0.6);    // stands tilted, facing the walkway side
   vit.add(card);
   document.fonts.ready.then(() => { cardMat.map = ruleCard(ti, '#' + col.toString(16).padStart(6, '0'), a, b); cardMat.needsUpdate = true; });
 });
+
+// the golf print, flat under glass, readable from the door side
+{
+  const gc = new THREE.Group(); gc.position.set(0, 0, 0.9); scene.add(gc); const W = 1.5, D = 2.06; contactShadow(gc, 0, 0, 1.25, 0.95, 1.25);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(W - 0.12, 0.72, D - 0.12), new THREE.MeshStandardMaterial({ color: 0x232328, roughness: 0.6, metalness: 0.2 })); base.position.y = 0.36; base.castShadow = base.receiveShadow = true; gc.add(base);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(W, 0.06, D), oakMat); top.position.y = 0.75; top.castShadow = true; gc.add(top);
+  const bed = new THREE.Mesh(new THREE.BoxGeometry(W - 0.12, 0.02, D - 0.12), new THREE.MeshStandardMaterial({ color: 0x1d1d20, roughness: 0.95 })); bed.position.y = 0.79; gc.add(bed);
+  const pt = new THREE.TextureLoader().load('golf-print.jpg'); pt.colorSpace = THREE.SRGBColorSpace; pt.anisotropy = 16;
+  const print = new THREE.Mesh(new THREE.PlaneGeometry(1.04, 1.56), new THREE.MeshStandardMaterial({ map: pt, roughness: 0.92, emissive: 0xffffff, emissiveMap: pt, emissiveIntensity: 0.30 })); print.rotation.x = -Math.PI / 2; print.position.set(0, 0.803, -0.10); gc.add(print);
+  const card = tag('A golf hole made by code', 'tenfin9ers · in progress', 0.50); card.rotation.x = -Math.PI / 2; card.position.set(0, 0.803, 0.86); gc.add(card);
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(W - 0.08, 0.20, D - 0.08), new THREE.MeshStandardMaterial({ color: 0xdfe6ee, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.12, depthWrite: false })); glass.position.y = 0.88; gc.add(glass);
+  [[W - 0.08, 0.008, 0, (D - 0.08) / 2], [W - 0.08, 0.008, 0, -(D - 0.08) / 2], [0.008, D - 0.08, (W - 0.08) / 2, 0], [0.008, D - 0.08, -(W - 0.08) / 2, 0]].forEach(([a, b, x, z]) => { const e = new THREE.Mesh(new THREE.BoxGeometry(a, 0.008, b), gleamMat); e.position.set(x, 0.98, z); gc.add(e); });
+  gc.add(skyGlass(W - 0.10, D - 0.10, 0.984));
+  golfCase.hit = print; golfCase.view = { pos: [0, 1.92, 2.75], look: [0, 0.8, 0.72] };
+}
 
 // ---- COLLAB SECTIONS: each artist gets a numbered bay, own accent + own placeholder style ----
 // Replace placeholderArt() with the artist's real images later; keep the numbers stable.
@@ -2036,95 +2002,59 @@ function numberPlate(num, accent) {
 // main:null = hero not delivered yet → COMING SOON. pixel:true keeps pixel-art crisp (nearest).
 // interleaved layout: full and empty bays alternate on both walls. Numbered as the walk —
 // down the LEFT wall from the door (01→03), back along the RIGHT (04→06).
-const SECTIONS = [
-  { num: '01', side: -1, z: 10, accent: '#2f5d7c', frame: 0x1a1a1e,
-    collab: 'NOT THE SAME', by: 'Lord',
-    main: { url: 'nts-notthesame.png', ar: 1000 / 1000 },   // the revealed final piece
-    sides: [{ url: 'lord-orangeman.jpg', ar: 1 }, { url: 'lord-demon.jpg', ar: 1 }] },
-  { num: '02', side: -1, z: 0, accent: '#b08432', frame: 0x2e2619,   // ANDREW MITCHELL — the obeyed side's anchor
-    collab: 'SKY MEADOW', by: 'Andrew Mitchell (@4ndrew_mitchell)',
-    status: 'two to be given away · in the show',
-    giveaway: true,
-    skymeadow: [118, 535, 71, 98],                        // the rotation: resolved hero + its build, kept in step
-    main: { url: 'sm-118.jpg', ar: 3 / 4 },               // the resolved piece; the rotation swaps it
-    sides: [{ url: 'sm118-build.mp4', ar: 3 / 4,
-      label: { title: 'THE BUILD', sub: 'the same piece, growing' } }] },
-  { num: '03', side: -1, z: -10, accent: '#7c4a2f', frame: 0x2e2619,
-    collab: 'THE END OF THE WORLD', by: 'Cake Nygard',
-    main: { url: 'cake-eotw.png', ar: 1 },   // end of the world #282
-    sides: [{ url: 'cake-cowboy.jpg', ar: 1500 / 3000 }, { url: 'cake-rainbow.jpg', ar: 3276 / 4095 }] },
-  { num: '04', side:  1, z: -10, accent: '#6b3f6b', frame: 0x2a1f2a,   // ASHISH — the first reveal (2026-09-28)
-    collab: 'TO LIVE IS TO DEVOUR OTHERS', by: 'Ashish (@ashishmode)',
-    status: '1/1 · auction coming soon',
-    main: { url: 'ashish-devour.mp4', ar: 866 / 1080 },   // the 1/1 — web-optimized mp4 cut from his gif
-    sides: [{ url: 'ashish-dopamine.mp4', ar: 640 / 800,
-      label: { title: 'DOPAMINE OVERDOSE', sub: 'free patron edition' } }] },   // patron edition on the smaller canvas
-  { num: '05', side:  1, z: 0, accent: '#3f6b4a', frame: 0x20291f,
-    collab: 'THE KILLERS', by: 'Daniel Todd',
-    main: { url: 'dt-killer89.png', ar: 1, pixel: true },
-    sides: [{ url: 'dt-carpediem.png', ar: 924 / 1232 }, { url: 'dt-lonelyspeck.png', ar: 1, pixel: true }] },
-  { num: '06', side:  1, z: 10, accent: '#8c3340', frame: 0x2c1c20,   // HMM.LABS — the broken side's second bay
-    collab: 'HEVIILANCẼ', by: 'hmm.labs (@00bzy)',
-    status: '1/1 · auction coming soon',
-    audio: true,                                          // the 1/1 carries its own glitch sound
-    main: { url: 'hmm-1of1.mp4', ar: 1 },                 // Heviilancẽ (with audio)
-    sides: [{ url: 'hmm-patron.mp4', ar: 1,
-      label: { title: 'BROKEN FORM', sub: 'free patron edition' } }] },   // name confirmed by hmm.labs
-];
-
-/* ---------- show-night config ----------
-   `live` names the bay whose window is open RIGHT NOW. It is pressed by
-   hand at 8pm and cleared at close, the same ritual as openEdition /
-   closeEdition — operator-asserted truth, never a timer pretending to know.
-   The live bay's plaque says so; a BID bar appears only when that bay's
-   auction URL is real. An empty URL shows no button: a bid button that
-   goes nowhere would be a lie. Bay 02 (Andrew) never gets an auction URL —
-   his night is a giveaway, and his plaque already says what's true.
-   `ends`, once set, clears `live` from that instant on. */
-const SHOW = {
-  live: '02',                        // '04' | '06' | '02' | null
-  // the live night's 8pm-ET door as an absolute instant — the plaque and the BID bar
-  // read the clock so one deploy covers before and after doors, no showtime push.
-  // Flip per night: Thu = '06' + 2026-10-09, Fri = '02' + 2026-10-10.
-  doors: Date.parse('2026-10-10T00:00:00Z'),
-  // the run's last close as an absolute instant, set by hand once the book is closed:
-  // the block of Andrew's closeEdition(1), tx 0x11e5…e9df. null = the show is still on.
-  ends: Date.parse('2026-10-12T23:56:23Z'),
-  auction: { '04': 'https://www.transient.xyz/nfts/ethereum/0x14a86a11151977ecf7f87618972d650fffaa8c70/8', '06': 'https://www.transient.xyz/nfts/ethereum/0x9dd8ae4960d531a6d13dc1c14d70c06b4c2e28f9/8' },   // the artists' own auction pages, when they send them
-  // Price display hook: stays null until a TRUTHFUL reader exists for
-  // wherever the auctions actually run (their contract or API). At show
-  // time set this to an async () => '1.2 ETH' style function and the bar
-  // carries it, refreshed every 30s. null or unreadable = nothing shown.
-  readPrice: null,
+const FRAME = {
+  walnut: { color: 0x6a4a32, wood: true }, dark: { color: 0x4a3324, wood: true }, chestnut: { color: 0x7d563a, wood: true }, oak: { color: 0xc9a777, wood: true },
+  black: { color: 0x121214, rough: 0.32 }, silver: { color: 0xb9bcc0, rough: 0.34, metal: 0.75 }, brass: { color: 0xb08a4a, rough: 0.36, metal: 0.7 },
 };
-// past the last close: no live bay, so the giveaway bar and stand come down, and
-// Andrew's plaque says what stays true before and after his draw. Baked at page
-// load like the doors — a reload past 8pm reads right.
-const SHOW_OVER = !!SHOW.ends && Date.now() >= SHOW.ends;
-if (SHOW_OVER) {
-  SHOW.live = null;
-  const sm = SECTIONS.find(x => x.num === '02');
-  if (sm) sm.status = 'the book has closed · two signers win a sky meadow';
-}
-if (SHOW.live) {
-  const liveSec = SECTIONS.find(x => x.num === SHOW.live);
-  // before the doors the plaque promises only what is true; the open-auction line
-  // waits for the hour itself (baked at page load — a reload past 8pm reads right)
-  if (liveSec) liveSec.status = Date.now() < SHOW.doors
-    ? 'live tonight · doors 8pm et'
-    : SHOW.live === '02'
-      ? 'live through mon 8pm et · two to be given away'
-      : 'live tonight · the auction is open';
-}
+const grainTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#e9e9e9'; g.fillRect(0, 0, 512, 64); for (let i = 0; i < 90; i++) { const y = Math.random() * 64; g.strokeStyle = `rgba(${Math.random() < .7 ? '40,28,18' : '255,250,240'},${.05 + Math.random() * .16})`; g.lineWidth = .5 + Math.random() * 1.6; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + Math.random() * 6 - 3, 340, y + Math.random() * 6 - 3, 512, y); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.1, 9); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
+const SECTIONS = [
+  // what is being made right now. swap the file and the two lines when the work changes
+  { num: '01', side: -1, z: -10.3, accent: '#8c3340', frame: 0x17171a, w: 3.9, h: 2.925, plain: true, panel: { z: -8.95, w: 8.7, h: 5.35, d: 0.18 },
+    collab: 'What I\u2019m working on', by: 'tenfin9ers · still in progress',
+    main: { url: 'swing.mp4', ar: 4 / 3 } },
+];
+// pieces owned by the house. nothing goes here that isn't in the wallet (checked on chain 2026-12-26)
+const COLLECTION = { side: -1, z: 4.4, works: [
+  { url: 'hmm-1of1.mp4', x: -1.55, y: 2.55, w: 2.75, h: 2.75, frame: 'black', fw: 0.075, mw: 0.05, mat: '#141416', depth: 0.10, audio: true, t: 'HEVIILANC\u1EBC', a: 'hmm.labs' },
+  { url: 'hmm-patron.mp4', x: 1.32, y: 3.36, w: 1.36, h: 1.36, frame: 'silver', fw: 0.034, mw: 0.11, t: 'BROKEN FORM', a: 'hmm.labs' },
+  { url: '/patron/sunset.jpg', x: 1.42, y: 1.34, w: 1.60, h: 1.20, frame: 'brass', fw: 0.032, mw: 0.10, t: 'SUNSET', a: 'Andrew Mitchell' },
+  { url: 'ashish-dopamine.mp4', x: 3.72, y: 2.45, w: 1.60, h: 2.0, frame: 'oak', fw: 0.06, mw: 0.24, t: 'DOPAMINE OVERDOSE', a: 'Ashish' },
+] };
+// Sunday Mornings with My Aunt, all 18, hung like a family's hallway: columns of mixed sizes
+const FAMILY = { side: 1, z: 1.6, title: 'Sunday Mornings with My Aunt', sub: 'tenfin9ers · 2026 · 18 pieces, all collected', cols: [
+  [[1, 1.42, 'Red Punch'], [13, 1.06, 'Splash Zone']],
+  [[9, .80, 'Brain Freeze'], [6, 1.00, 'Tending the Flag'], [15, .78, 'Hall of Fame']],
+  [[2, 1.08, 'Easter Morning'], [17, 1.40, 'The Trophy']],
+  [[4, .92, 'Now We\u2019re Dancing'], [8, .80, 'The Greenskeeper'], [18, .88, 'Lost and Found']],
+  [[3, 1.42, 'Last Quarter'], [12, 1.06, 'Practice Green']],
+  [[7, .80, 'Three Fours'], [11, .98, 'Golf Channel'], [16, .80, 'Peekaboo']],
+  [[14, 1.24, 'Downhill'], [10, .80, 'Holy Mackerel'], [5, .56, 'Learner\u2019s Permit']],
+] };
+
+// no show is running. when one is, it gets its own config again and it comes down on its closing night:
+// a finished show lives in the book on the desk (SHOWBOOK), never on the walls.
+const SHOW = { live: null, doors: 0, ends: 0, auction: {}, readPrice: null };
 // Artist media handler: still images, animated GIFs, and video all become textures the
 // bays can wear. Oversized files are downscaled under the GPU cap so a giant upload can't
 // crash the scene. GIFs animate by redrawing a live (offscreen) <img> to a canvas each frame.
 const MEDIA_GIFS = [];
+const POSTER = { 'swing.mp4': 'poster-swing.jpg', 'hmm-patron.mp4': 'poster-broken.jpg', 'ashish-dopamine.mp4': 'poster-dopamine.jpg', 'hmm-1of1.mp4': 'poster-heviilance.jpg' }, VIDEO_QUEUE = [];
+const startVideos = async () => { const order = Object.keys(POSTER); VIDEO_QUEUE.sort((a, b) => order.indexOf(a.url) - order.indexOf(b.url)); for (const q of VIDEO_QUEUE) await q.go(); };
+if (document.readyState === 'complete') setTimeout(startVideos, 1200); else addEventListener('load', () => setTimeout(startVideos, 1200));
 const MEDIA_VIDEOS = [];   // bay videos + their bay's world position, for the near-only playback in stepMedia
 function realArtTex(url, pixel) {
   const setFilter = t => { t.colorSpace = THREE.SRGBColorSpace;
     if (pixel) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; } else t.anisotropy = 8; };
   const ext = (url.split('?')[0].split('.').pop() || '').toLowerCase();
+
+  if (POSTER[url]) {   // the four big wall videos are 16 MB together. the room comes up on their first frames, then each one loads and takes over
+    const v = document.createElement('video'); v.loop = v.muted = v.playsInline = true; v.crossOrigin = 'anonymous'; v.preload = 'none';
+    const t = new THREE.VideoTexture(v); setFilter(t); t.userData.v = v; const im = new Image(); let live = false;
+    im.onload = () => { if (!live) { t.image = im; t.needsUpdate = true; } }; im.src = POSTER[url];
+    v.addEventListener('playing', () => { live = true; t.image = v; t.needsUpdate = true; }, { once: true });
+    VIDEO_QUEUE.push({ url, go: () => new Promise(ok => { v.addEventListener('canplaythrough', ok, { once: true }); v.addEventListener('error', ok, { once: true }); setTimeout(ok, 6000); v.preload = 'auto'; v.src = url; v.play().catch(() => {}); }) });
+    return t;
+  }
 
   if (ext === 'mp4' || ext === 'webm' || ext === 'mov') {         // VIDEO — auto-updates each frame
     const v = document.createElement('video');
@@ -2179,7 +2109,7 @@ function stepMedia() {                                           // called from 
     // the art never freezes: keep every bay video playing no matter where you stand
     // (a hanging piece that stops when you step back reads as broken). checked a few
     // times a second, since a playing video won't pause itself except when backgrounded.
-    if (vidTick % 15 === 0 && m.v.paused) m.v.play().catch(() => {});
+    if (vidTick % 15 === 0 && m.v.paused && m.v.src) m.v.play().catch(() => {});
     // sound is a LOCAL thing: you only hear a piece within a few steps of it, fading to
     // nothing well before the middle of the room. silent until you have entered.
     if (m.audio) {
@@ -2443,8 +2373,15 @@ SECTIONS.forEach(sec => {
   // main piece — real hero art if delivered, else COMING SOON
   const isPlotter = !sec.collab && sec.side === -1;   // bay 02: the machine draws in the open
   const mainTex = sec.main ? realArtTex(sec.main.url, sec.main.pixel) : (isPlotter ? plotterTex() : comingSoonArt());
-  if (mainTex.isVideoTexture) MEDIA_VIDEOS.push({ v: mainTex.image, x: sec.side * LX, z: sec.z, audio: !!sec.audio });   // near-only playback; audio bays speak when you approach
-  const main = pieceMesh(mainTex, 2.3, 2.9, sec.frame, sec.main && sec.main.ar, !!sec.collab || isPlotter);
+  if (mainTex.isVideoTexture) MEDIA_VIDEOS.push({ v: mainTex.userData.v || mainTex.image, x: sec.side * LX, z: sec.z, audio: !!sec.audio });   // near-only playback; audio bays speak when you approach
+  if (sec.panel) {   // a built-out slab, painted: its own small room inside the big one
+    const P = sec.panel, m = new THREE.MeshBasicMaterial({ color: 0x4a1712 }), edge = new THREE.MeshStandardMaterial({ color: 0x431511, roughness: 0.9 });
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(P.w, P.h, P.d), [edge, edge, edge, edge, m, edge]); slab.position.set(sec.side * (RW / 2 - P.d / 2), P.h / 2, P.z); slab.rotation.y = sec.side === -1 ? Math.PI / 2 : -Math.PI / 2; scene.add(slab); P.mat = m;
+    const sh = wallShade(P.w, P.h); const sg = wallGroup(sec.side, P.z); sh.position.y = P.h / 2 - 0.12; sh.position.z = 0.012; sg.add(sh);
+    const wt = wallText({ title: ['What I\u2019m', 'working on'], sub: ['tenfin9ers'], ink: '#f1e4d2', dim: '#c79a8c' }, 2.9); const tg = wallGroup(sec.side, P.z); wt.position.set(-2.45, 2.62, P.d + 0.014); tg.add(wt);
+    grp.position.x = sec.side * (RW / 2 - P.d - 0.004);
+  }
+  const main = sec.plain ? smallFrame(mainTex, sec.w, sec.h, { frame: 'black', fw: 0.085, mw: 0.16, depth: 0.10, mat: '#f1ebde' }) : pieceMesh(mainTex, sec.w || 2.3, sec.h || 2.9, sec.frame, sec.main && sec.main.ar, !!sec.collab || isPlotter);
   main.position.set(0, 2.35, 0); grp.add(main);
   if (isPlotter) buildPlotter(grp);
   if (!sec.collab && !isPlotter) {                    // covered for the show
@@ -2454,7 +2391,7 @@ SECTIONS.forEach(sec => {
   }
 
   glideTargets.push({ obj: main, empty: !sec.collab, view: {   // empty: visitors skip roped coming-soon bays
-    pos: [sec.side * (LX - 3.4), 1.6, sec.z], look: [sec.side * LX, 2.35, sec.z] } });
+    pos: [sec.side * (LX - (sec.w ? 4.4 : 3.4)), 1.6, sec.z], look: [sec.side * LX, 2.35, sec.z] } });
   // two supporting pieces, flanking — hung LEVEL with each other (the ±0.08 stagger read as a mistake)
   // show bays hold ONE artwork — the 1/1. Flankers exist only on collab bays.
   let smVideo = null;
@@ -2502,11 +2439,11 @@ SECTIONS.forEach(sec => {
   }
   // numbered plate + label plaque — BELOW the framing. Collab bays show collab name + artist;
   // individual piece titles held off the wall until they're all confirmed.
-  const np = numberPlate(sec.num, sec.accent); np.position.set(-1.55, 0.42, 0.02); grp.add(np);
+  if (!sec.plain) { const np = numberPlate(sec.num, sec.accent); np.position.set(-1.55, 0.42, 0.02); grp.add(np); }
   // empty bays: the plaque IS the show's only in-room label, so it must clear the drape and read —
   // the fold-cloth widened to ~1.48 half-span, which was occluding "RESERVED" at the old x 1.55
   const lp = plaque(sec.collab || 'RESERVED', sec.by || 'SYSTEM OBEYED VS SYSTEM BROKEN', sec.collab ? 1.35 : 1.7, null, false, sec.status || null);
-  lp.position.set(sec.collab ? -0.05 : 2.4, sec.collab ? 0.42 : 1.7, 0.02); grp.add(lp);   // blank bays: beside the drape at eye line, not down at the floor
+  lp.position.set(sec.collab ? -0.05 : 2.4, sec.collab ? 0.42 : 1.7, 0.02); if (!sec.plain) grp.add(lp);   // blank bays: beside the drape at eye line, not down at the floor
 
   // empty bays are roped off, auction-style: two brass-topped stanchions + a velvet swag.
   // each bay's swag varies slightly (spacing/droop) so three in view don't read copy-paste
@@ -2539,144 +2476,93 @@ SECTIONS.forEach(sec => {
   });
 });
 
-// ---- AMBIENT PEOPLE: a few stylized visitors so the gallery reads lived-in ----
-// Abstract matte figures (tapered body + head, no faces, no rigged walking) — silhouettes
-// of gallery-goers, in keeping with the austere look. Continuous quiet life, not decoration.
-function figureMesh(col, h = 1.7) {
-  // v5: the FIGURE STUDIO's default body — rounded, friendly, human-proportioned (the
-  // user's reference matched it). col = the top/clothing colour; skin + trousers fixed.
-  const H = h;
-  const g = new THREE.Group();
-  const mSkin = new THREE.MeshStandardMaterial({ color: 0xc9a789, roughness: 0.85 });
-  const mTop  = new THREE.MeshStandardMaterial({ color: col, roughness: 0.9 });
-  const mBot  = new THREE.MeshStandardMaterial({ color: 0x3a4150, roughness: 0.9 });
-  const legH = H * 0.470, torsoH = H * 0.315, headR = H * 0.070, hipY = legH;
-  const legR = H * 0.042;
-  for (const s of [-1, 1]) {
-    const leg = new THREE.Mesh(new THREE.CapsuleGeometry(legR, legH - legR * 2, 6, 12), mBot);
-    leg.position.set(s * H * 0.055, legH / 2, 0); leg.castShadow = true; g.add(leg);
-  }
-  const hips = new THREE.Mesh(new THREE.SphereGeometry(H * 0.085, 14, 10), mBot);
-  hips.scale.set(1.15, 0.72, 0.85); hips.position.y = hipY; hips.castShadow = true; g.add(hips);
-  const torsoR = H * 0.082;
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(torsoR, torsoH - torsoR, 6, 12), mTop);
-  torso.scale.set(1.12, 1, 0.78); torso.position.y = hipY + torsoH / 2; torso.castShadow = true; g.add(torso);
-  const shoulderY = hipY + torsoH - torsoR * 0.3;
-  const shoulders = new THREE.Mesh(new THREE.SphereGeometry(torsoR * 1.02, 14, 10), mTop);
-  shoulders.scale.set(1.45, 0.55, 0.80); shoulders.position.y = shoulderY; shoulders.castShadow = true; g.add(shoulders);
-  const armR = H * 0.026, armH = H * 0.36;
-  for (const s of [-1, 1]) {
-    const ax = s * (torsoR * 1.12 * 1.45 * 0.72 + armR * 0.8);
-    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(armR, armH - armR * 2, 6, 10), mTop);
-    arm.position.set(ax, shoulderY - armH / 2 + armR, 0); arm.rotation.z = s * 0.045;
-    arm.castShadow = true; g.add(arm);
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(armR * 1.15, 8, 6), mSkin);
-    hand.position.set(ax + s * armH * 0.043, shoulderY - armH + armR * 0.6, 0); hand.castShadow = true; g.add(hand);
-  }
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(headR * 0.42, headR * 0.5, headR * 0.7, 8), mSkin);
-  neck.position.y = shoulderY + headR * 0.35; g.add(neck);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(headR, 16, 12), mSkin);
-  head.scale.set(0.92, 1.08, 0.98);
-  head.position.y = shoulderY + headR * 0.7 + headR; head.castShadow = true; g.add(head);
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.22, 20),
-    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.14, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.012; g.add(shadow);   // grounds the figure
-  return g;
+// ---- the hung walls: one builder for a cluster of small framed pieces ----
+function mouldingGeo(W, H, fw, dp) {   // four mitred lengths with a soft edge, joined into one geometry. grain runs along each length
+  const parts = [[W, 0, -H / 2, 0], [H, W / 2, 0, Math.PI / 2], [W, 0, H / 2, Math.PI], [H, -W / 2, 0, -Math.PI / 2]].map(([L, x, y, r]) => {
+    const b = 0.007, s = new THREE.Shape(); s.moveTo(-L / 2 + b, b); s.lineTo(L / 2 - b, b); s.lineTo(L / 2 - fw, fw - b); s.lineTo(-L / 2 + fw, fw - b);
+    const g = new THREE.ExtrudeGeometry(s, { depth: dp - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 2 }); g.translate(0, 0, b); g.rotateZ(r); g.translate(x, y, 0); return g; });
+  const out = new THREE.BufferGeometry(); for (const [n, k] of [['position', 3], ['normal', 3], ['uv', 2]]) { const a = new Float32Array(parts.reduce((s, p) => s + p.attributes[n].array.length, 0)); let o = 0; parts.forEach(p => { a.set(p.attributes[n].array, o); o += p.attributes[n].array.length; }); out.setAttribute(n, new THREE.BufferAttribute(a, k)); }
+  parts.forEach(p => p.dispose()); return out;
 }
-// stations: stand a touch CLOSER to the art than the camera's glide spots — the camera spot
-// at bay 05 lands on a bench; 15% toward the look point clears it and reads more natural
-const stations = glideTargets.filter(g2 => !g2.empty).map(g2 => {   // nobody lingers at a roped empty wall
-  const p = g2.view.pos, l = g2.view.look;
-  // step ASIDE as well as forward: a patron parked dead on the viewing axis eclipsed
-  // Lord's main piece for anyone walking up. 1.3m along the wall keeps the art clear.
-  const dx = l[0] - p[0], dz = l[2] - p[2], len = Math.hypot(dx, dz) || 1;
-  const px = -dz / len, pz = dx / len;                       // perpendicular to the facing
-  return { x: p[0] + dx * 0.15 + px * 1.3, z: p[2] + dz * 0.15 + pz * 1.3, lx: l[0], lz: l[2] };
-});
-const claimed = new Set();
-const visitors = [];
-const VISITOR_COLS = [0x6a5744, 0x4a5a6a, 0x54604e];   // brown / slate-blue / sage jackets — the studio's clothing tones
-function pickStation(not) {
-  const free = stations.map((s, i) => i).filter(i => !claimed.has(i) && i !== not);
-  return free[(Math.random() * free.length) | 0];
+function matTex(W, H, w, h, col) {   // mat board: the frame shades its top and left edge, and the window is cut on a bevel
+  const k = 420 / Math.max(W, H), c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); const g = c.getContext('2d'), X = c.width, Y = c.height; g.fillStyle = col; g.fillRect(0, 0, X, Y);
+  const sh = (x0, y0, x1, y1, a) => { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, `rgba(28,20,12,${a})`); q.addColorStop(1, 'rgba(28,20,12,0)'); g.fillStyle = q; g.fillRect(0, 0, X, Y); };
+  sh(0, 0, 0, 0.055 * k + 6, 0.46); sh(0, 0, 0.03 * k + 4, 0, 0.26); sh(X, 0, X - 0.02 * k - 3, 0, 0.16);
+  const bx = (W - w) / 2 * k, by = (H - h) / 2 * k, b = Math.max(2, 0.010 * k); if (bx > b * 2) { const x1 = X - bx, y1 = Y - by, tri = (p, f) => { g.fillStyle = f; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.fill(); };
+    tri([[bx - b, by - b], [x1 + b, by - b], [x1, by], [bx, by]], 'rgba(60,48,34,.42)'); tri([[bx - b, by - b], [bx, by], [bx, y1], [bx - b, y1 + b]], 'rgba(60,48,34,.26)'); tri([[bx - b, y1 + b], [bx, y1], [x1, y1], [x1 + b, y1 + b]], 'rgba(255,255,255,.95)'); tri([[x1, by], [x1 + b, by - b], [x1 + b, y1 + b], [x1, y1]], 'rgba(255,255,255,.7)'); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-// PEOPLE_ON: the stylized figures unsettled the user ("look scary") — OFF until real
-// avatars (studio.html pipeline) replace them. Code kept intact for the swap pass.
-const PEOPLE_ON = true;   // v5 studio-body patrons — the user's approved friendly figure
-let docent = null, walker = null, walker2 = null;
-if (PEOPLE_ON) {
-for (let v = 0; v < 3; v++) {
-  const si = pickStation(-1); claimed.add(si);
-  const m = figureMesh(VISITOR_COLS[v], 1.62 + v * 0.07);
-  const st = stations[si];
-  m.position.set(st.x, 0, st.z);
-  m.rotation.y = Math.atan2(st.lx - st.x, st.lz - st.z);   // already facing the art
-  scene.add(m);
-  visitors.push({ m, si, state: 'view', viewT: 8 + Math.random() * 22, path: [], phase: Math.random() * 6 });
+function smallFrame(tex, w, h, o = {}) {
+  // thin moulding, recessed mat, art behind the front edge. the flat boxes before had no inside to them
+  const g = new THREE.Group(), fw = o.fw || 0.055, mw = o.mw === undefined ? Math.max(0.05, Math.min(w, h) * 0.085) : o.mw, dp = o.depth || 0.075, F = FRAME[o.frame || 'walnut'], IW = w + 2 * mw, IH = h + 2 * mw;
+  const mould = new THREE.Mesh(mouldingGeo(IW + 2 * fw, IH + 2 * fw, fw, dp), new THREE.MeshStandardMaterial({ color: F.color, roughness: F.rough || 0.52, metalness: F.metal || 0.04, map: F.wood ? grainTex : null })); g.add(mould);
+  const mt = matTex(IW, IH, w, h, o.mat || '#f3efe5'), mat = new THREE.Mesh(new THREE.PlaneGeometry(IW + 0.01, IH + 0.01), new THREE.MeshStandardMaterial({ map: mt, roughness: 0.95, emissive: 0xfff3e0, emissiveMap: mt, emissiveIntensity: 0.30 })); mat.position.z = 0.018; g.add(mat);
+  const art = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.46 })); art.position.z = 0.034; g.add(art); g.userData.art = art;
+  g.userData.ow = IW + 2 * fw; g.userData.oh = IH + 2 * fw; return g;
 }
-// stationary docent near the threshold, facing arrivals — a fixed presence
-docent = figureMesh(0x4a4e56, 1.74);   // dark slate — distinct but not stanchion-charcoal
-docent.position.set(4.8, 0, 9.5); docent.rotation.y = Math.atan2(0 - 4.8, 15 - 9.5); scene.add(docent);   // beside the route, not in it — visitors pass the panel's right side
-// one distant figure strolling the far sidewalk outside — glimpsed through the door
-walker = figureMesh(0x8b8880, 1.62);
-walker.position.set(-14, 0, 11.6); doorG.add(walker);
-walker2 = figureMesh(0x6f6d68, 1.68);              // second stroller, offset lane + pace, opposite direction
-walker2.position.set(8, 0, 10.9); doorG.add(walker2);
+function wallShade(w, h) {   // a soft drop shadow on the wall, down and to one side like the room's light
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.filter = 'blur(9px)'; g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(22, 22, 84, 84);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w * 128 / 84, h * 128 / 84), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); m.position.z = 0.004; return m;
 }
-let walkerDir = 1, walker2Dir = -1, peopleDead = false;
-function stepPeople(dt, now) {
-  for (const v of visitors) {
-    if (v.state === 'view') {
-      v.m.rotation.z = Math.sin(now * 0.45 + v.phase) * 0.012;      // barely-there weight shift
-      v.viewT -= dt;
-      if (v.viewT <= 0) {
-        claimed.delete(v.si);
-        const ni = pickStation(v.si);
-        if (ni === undefined) { v.viewT = 10; claimed.add(v.si); continue; }
-        claimed.add(ni); v.si = ni;
-        const st = stations[ni], p = v.m.position;
-        v.path = [];
-        if (Math.sign(st.x) !== Math.sign(p.x) && Math.abs(st.x) > 6 && Math.abs(p.x) > 6)
-          v.path.push({ x: 0, z: 3 });                              // cross-room: route round the vitrine spine
-        v.path.push({ x: st.x, z: st.z });
-        v.state = 'walk';
-      }
-    } else {
-      const wp = v.path[0], p = v.m.position;
-      const dx = wp.x - p.x, dz = wp.z - p.z, d = Math.hypot(dx, dz);
-      if (d < 0.08) { v.path.shift();
-        if (!v.path.length) {
-          const st = stations[v.si];
-          v.state = 'view'; v.viewT = 25 + Math.random() * 10;
-          v.m.rotation.z = 0;
-        }
-        continue;
-      }
-      const sp = 0.8 * dt;
-      p.x += (dx / d) * sp; p.z += (dz / d) * sp;
-      const want = Math.atan2(dx, dz);                              // face travel direction, smoothly
-      let dy = want - v.m.rotation.y;
-      while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
-      v.m.rotation.y += dy * Math.min(1, dt * 6);
-    }
-    if (v.state === 'view') {                                       // settle facing the artwork
-      const st = stations[v.si], want = Math.atan2(st.lx - v.m.position.x, st.lz - v.m.position.z);
-      let dy = want - v.m.rotation.y;
-      while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
-      v.m.rotation.y += dy * Math.min(1, dt * 3);
-    }
-  }
-  // street walkers: slow ping-pong strolls across the door's view, offset lanes + paces
-  walker.position.x += walkerDir * 0.5 * dt;
-  if (walker.position.x > 15) walkerDir = -1;
-  if (walker.position.x < -15) walkerDir = 1;
-  walker.rotation.y = walkerDir > 0 ? Math.PI / 2 : -Math.PI / 2;
-  walker2.position.x += walker2Dir * 0.42 * dt;
-  if (walker2.position.x > 15) walker2Dir = -1;
-  if (walker2.position.x < -15) walker2Dir = 1;
-  walker2.rotation.y = walker2Dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+function wallText(lines, w) {   // lettering straight on the wall, the way a gallery titles a room
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 420; const g0 = c.getContext('2d');
+  const draw = g => { g.clearRect(0, 0, 1024, 420); g.fillStyle = lines.ink || '#26241f'; g.textAlign = 'left'; g.font = '400 92px "Libre Baskerville", Georgia, serif'; let y = 104; lines.title.forEach(t => { g.fillText(t, 6, y); y += 112; });
+    g.fillStyle = lines.dim || '#6f6a60'; g.font = '400 40px "IBM Plex Mono", monospace'; y += 2; lines.sub.forEach(t => { g.fillText(t, 8, y); y += 54; }); };
+  draw(g0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; inkReady.then(() => { const c2 = document.createElement('canvas'); c2.width = c.width; c2.height = c.height; draw(c2.getContext('2d')); t.image = c2; t.needsUpdate = true; });   // a fresh canvas: the first one keeps the stand-in italic it was drawn with
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, w * 420 / 1024), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+}
+function tag(title, by, w) {   // the small card beside a piece
+  const c = document.createElement('canvas'); c.width = 512; c.height = by ? 132 : 84; const g0 = c.getContext('2d');
+  const draw = g => { g.fillStyle = '#f4f2ec'; g.fillRect(0, 0, 512, c.height); g.strokeStyle = 'rgba(0,0,0,.14)'; g.lineWidth = 3; g.strokeRect(2, 2, 508, c.height - 4); g.fillStyle = '#26241f'; let s = 42; g.font = `400 ${s}px "Libre Baskerville", Georgia, serif`; while (s > 20 && g.measureText(title).width > 464) { s -= 2; g.font = `400 ${s}px "Libre Baskerville", Georgia, serif`; } g.textAlign = 'left'; g.fillText(title, 24, 54); if (by) { g.fillStyle = '#4f4b43'; g.font = '500 35px "IBM Plex Mono", monospace'; g.fillText(by, 25, 104); } };
+  draw(g0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; inkReady.then(() => { const c2 = document.createElement('canvas'); c2.width = c.width; c2.height = c.height; draw(c2.getContext('2d')); t.image = c2; t.needsUpdate = true; });   // a fresh canvas: the first one keeps the stand-in italic it was drawn with
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, w * c.height / 512), new THREE.MeshBasicMaterial({ map: t, color: 0xdedad0 }));
+}
+const CLOSE_ART = [];
+function wallGroup(side, z) { const g = new THREE.Group(); g.position.set(side * (RW / 2 - 0.004), 0, z); g.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2; scene.add(g); return g; }
+const wallSpot = (side, z, x, y, back) => { const wz = z + (side === -1 ? -x : x); return { pos: [side * (LX - back), Math.min(1.75, Math.max(1.45, y)), wz], look: [side * LX, y, wz] }; };
+{
+  const F = FAMILY, g = wallGroup(F.side, F.z), GAP = 0.25, MID = 2.42, AR = 1.5, K = 1.2, WOOD = ['walnut', 'chestnut', 'dark'];
+  const cols = F.cols.map(col => col.map(([n, p0, t], i) => { const ph = p0 * K, f = smallFrame(realArtTex('sm-aunt-' + String(n).padStart(2, '0') + '.jpg'), ph * AR, ph, { frame: WOOD[(n + i) % 3] }); return { n, f, t, ph, w: f.userData.ow, h: f.userData.oh }; }));
+  const widths = cols.map(c => Math.max(...c.map(p => p.w))), total = widths.reduce((a, b) => a + b, 0) + GAP * (cols.length - 1); let x = -total / 2;
+  cols.forEach((c, ci) => { const cx = x + widths[ci] / 2, tall = c.reduce((a, p) => a + p.h, 0) + GAP * (c.length - 1); let y = MID + tall / 2 + (ci % 2 ? 0.05 : -0.04);
+    c.forEach((p, pi) => { const slack = (widths[ci] - p.w) / 2, px = cx + slack * ((ci + pi) % 2 ? 0.7 : -0.7), py = y - p.h / 2; y -= p.h + GAP; p.f.position.set(px, py, 0.01); g.add(p.f); g.updateMatrixWorld(true); CLOSE_ART.push({ url: 'sm-aunt-' + String(p.n).padStart(2, '0') + '-l.jpg', m: p.f.userData.art.material, small: p.f.userData.art.material.map, at: p.f.getWorldPosition(new THREE.Vector3()) });
+      const s = wallShade(p.w, p.h); s.position.x = px + 0.03; s.position.y = py - 0.05; g.add(s);
+      glideTargets.push({ obj: p.f, near: true, view: wallSpot(F.side, F.z, px, py, 1.05 + p.ph * 1.15) }); });
+    x += widths[ci] + GAP; });
+  const wt = wallText({ title: ['Sunday Mornings', 'with My Aunt'], sub: ['tenfin9ers, 2026', '18 pieces, all collected'], ink: '#efe8d8', dim: '#b9c2b2' }, 3.1); wt.position.set(-total / 2 - 1.75, 2.42, 0.012); g.add(wt);
+  for (let k = 0; k < 7; k++) { const lx = -total / 2 + total * (k + 0.5) / 7, wz = F.z + lx; aimedSpot(F.side * (RW / 2 - 0.3), MID, wz, F.side * (RW / 2 - 1.6), wz, 5, true); }
+  glideTargets.push({ obj: wt, view: { pos: [F.side * (LX - 8.6), 1.6, F.z], look: [F.side * LX, 2.2, F.z] } });   // the title takes you to where the whole wall fits
+}
+{
+  const C = COLLECTION, g = wallGroup(C.side, C.z);
+  C.works.forEach(p => { const t = realArtTex(p.url); if (t.isVideoTexture) MEDIA_VIDEOS.push({ v: t.userData.v || t.image, x: C.side * LX, z: C.z + (C.side === -1 ? -p.x : p.x), audio: !!p.audio });
+    const f = smallFrame(t, p.w, p.h, p); f.position.set(p.x, p.y, 0.01); g.add(f); const s = wallShade(f.userData.ow, f.userData.oh); s.position.x = p.x + 0.03; s.position.y = p.y - 0.06; g.add(s);
+    const k = tag(p.t, p.a, 1.0); k.position.set(p.x - f.userData.ow / 2 + 0.5, p.y - f.userData.oh / 2 - 0.19, 0.014); g.add(k);
+    glideTargets.push({ obj: f, view: wallSpot(C.side, C.z, p.x, p.y, 1.3 + p.h * 1.05) });
+    const wz = C.z + (C.side === -1 ? -p.x : p.x); aimedSpot(C.side * (RW / 2 - 0.3), p.y, wz, C.side * (RW / 2 - 1.6), wz, 5, true); });
+  const wt = wallText({ title: ['From my', 'collection'], sub: [] }, 2.3); wt.position.set(-4.75, 2.62, 0.012); g.add(wt);
 }
 
+paintWall(sideWall[-1], 'plaster', 2.6, RD, RH, PAINT.left, bakeLight(-1, 0, RD, RH, 0, 0.60)); paintWall(sideWall[1], 'lime', 4.2, RD, RH, PAINT.right, bakeLight(1, 0, RD, RH, 0, 0.50));
+SECTIONS.filter(s => s.panel).forEach(s => { const P = s.panel; paintWall(P.mat, 'linen', 0.95, P.w, P.h, PAINT.panel, bakeLight(s.side, P.z, P.w, P.h, P.d, 0.44)); });
+heroWallMat.map = surface('plaster', 2.6, RW, RH); heroWallMat.color.multiplyScalar(1.28); heroWallMat.needsUpdate = true;
+
+// ---- VISITORS: four clay figures (our own models, about 500 KB each), see visitors.js ----
+// they stroll, stop in front of a piece, look, and move on. every spot is further back than where a click takes you, so nobody stands between you and the work.
+const VISIT_SPOTS = [   // x, z, looking at x, z
+  [11.4, 6.6, 15.94, 5.4], [11.7, 4.4, 15.94, 3.4], [11.6, -1.4, 15.94, -0.6], [11.2, -4.2, 15.94, -2.6],      // Sunday Mornings
+  [-11.4, 7.6, -15.94, 6.6], [-11.0, 3.6, -15.94, 4.4], [-11.8, 0.6, -15.94, 2.0],                              // the collection
+  [-11.0, -7.4, -15.94, -9.4], [-10.6, -11.2, -15.94, -10.0],                                                   // the swing
+  [-2.6, -10.2, 0, -17], [2.8, -11.0, 0, -17], [5.2, -12.2, 4.2, -17], [-5.4, -12.4, -5.6, -17],                // the canvas, the heart, the auction piece
+  [-1.95, 0.75, 0.1, 0.9], [1.95, 1.3, -0.1, 0.9], [-1.5, -3.7, -1.4, -5.6], [1.6, -3.7, 1.5, -5.6],            // the golf print, the colours
+];
+const VISIT_BLOCKS = [[0, -5.6, 2.75, 1.0], [0, 0.9, 1.2, 1.5], [-5.6, -16, 2.0, 1.6], [0, -9, 1.4, 0.65], [9.6, 1.6, 0.65, 1.45], [2.9, 9.4, 1.45, 1.1]];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // asked for less motion: they stand and look
+let visitorsOff = false;
+const visitors = crowd(scene, { spots: VISIT_SPOTS, blocks: VISIT_BLOCKS, limit: { x: 12.4, z0: -13.2, z1: 12 }, shadow: G => contactShadow(G, 0, 0, 0.30, 1, 0.8, 0.16),
+  eye: () => camera.position, start: [['cap', 13, 6], ['sweater', 0, 22], ['skirt', 6, 13], ['coat', 9, 30]] });
+if (DEBUG) window.__people = (s = 0) => { for (let t = 0; t < s; t += 1 / 60) visitors.step(1 / 60); return visitors.people.map(p => [p.name, p.path ? 'walking' : 'looking', +p.G.position.x.toFixed(2), +p.G.position.z.toFixed(2)]); };
+glideTargets.push({ obj: golfCase.hit, near: true, view: golfCase.view });
 // ---- post-processing ----
 // the composer's default target has ZERO samples, which bypassed the canvas's MSAA —
 // every edge crawled (the "pixelated/stuttery" look). A multisampled target restores AA
@@ -2684,11 +2570,21 @@ function stepPeople(dt, now) {
 // (FXAA was tried here and REMOVED — it is a softening pass and blurred the whole frame.
 //  MSAA is the sharp one. Do not bring FXAA back.)
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(
-  innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 2 }));   // 4x MSAA measured at 14fps vs 35 without — 2x is the ceiling until the light bake
+  innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: +DIAL.get('aa') || 2 }));   // 4x MSAA measured at 14fps vs 35 without — 2x is the ceiling until the light bake
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.32, 0.4, 0.985);   // one notch up: the piece-glow halo should READ (user likes the bloom)
 composer.addPass(bloom);
-composer.addPass(new OutputPass());
+// the glow used to be painted over the full picture in a pass of its own, a third of every frame. it is added in the last step instead: same look
+const outPass = new OutputPass(), glowDraw = bloom.fsQuad.render.bind(bloom.fsQuad), outDraw = outPass.render.bind(outPass);
+if (DIAL.get('fold') !== '0') {
+  bloom.fsQuad.render = r => { if (bloom.fsQuad.material !== bloom.blendMaterial) glowDraw(r); };
+  outPass.uniforms.tGlow = { value: null }; outPass.uniforms.glowOn = { value: 1 };
+  outPass.material.fragmentShader = outPass.material.fragmentShader.replace('uniform sampler2D tDiffuse;', 'uniform sampler2D tDiffuse; uniform sampler2D tGlow; uniform float glowOn;')
+    .replace('gl_FragColor = texture2D( tDiffuse, vUv );', 'gl_FragColor = texture2D( tDiffuse, vUv ); { vec4 q = texture2D( tGlow, vUv ); gl_FragColor.rgb += q.rgb * q.a * glowOn; }');
+  outPass.render = (...a) => { outPass.uniforms.tGlow.value = bloom.renderTargetsHorizontal[0].texture; outPass.uniforms.glowOn.value = bloom.enabled ? 1 : 0; outDraw(...a); };
+}
+composer.addPass(outPass);
+if (DEBUG) window.__perf = { bloom, composer, renderer, scene, key, visitors };
 
 // ---- sound ----
 let actx = null, master = null, vendGain = null, streetGain = null, plotGain = null, plotProx = 0, lastZap = -1;
@@ -2836,23 +2732,9 @@ let broOpen = false, broWhich = null;   // which pamphlet is up: 'guide' | 'show
 // the only two paths in or out, and both pass through here. While open, a slow timer
 // re-plays anything the browser paused on its own (hidden tab, low power): without it
 // a leaf comes back from the background as a frozen frame and stays that way.
-let showVidTimer = null;
-function syncShowVideos(on) {
-  document.querySelectorAll('#showLeaves video').forEach(v => { if (on) v.play().catch(() => {}); else v.pause(); });
-  if (on && !showVidTimer) showVidTimer = setInterval(() => {
-    document.querySelectorAll('#showLeaves video').forEach(v => { if (v.paused) v.play().catch(() => {}); });
-  }, 2000);
-  else if (!on && showVidTimer) { clearInterval(showVidTimer); showVidTimer = null; }
-}
-function setBroMode(mode) {
-  document.querySelector('#brochure .leaves').style.display = mode === 'guide' ? '' : 'none';   // first .leaves = the guide's
-  document.getElementById('showLeaves').style.display = mode === 'show' ? '' : 'none';
-  document.getElementById('broTitle').textContent = mode === 'guide' ? '4096 · GALLERY GUIDE' : 'SYSTEM OBEYED VS SYSTEM BROKEN';
-  syncShowVideos(mode === 'show');
-}
 function openBrochure(leafId) {
   if (panelOpen) closeMint();
-  setBroMode('guide'); broWhich = 'guide';
+  broWhich = 'guide';
   broOpen = true; panelOpen = true; browrap.classList.add('on');
   cross.classList.remove('on'); promptEl.classList.remove('on');
   broDock.classList.remove('on'); sticksEl.classList.remove('on');
@@ -2868,37 +2750,12 @@ function openBrochure(leafId) {
 }
 function closeBrochure() {
   broOpen = false; broWhich = null; panelOpen = false; browrap.classList.remove('on');
-  BRO_HEART.setActive(false); syncShowVideos(false);
+  BRO_HEART.setActive(false);
   if (broCanvasTimer) { clearInterval(broCanvasTimer); broCanvasTimer = null; }
   if (typeof lastPanelClose !== 'undefined') lastPanelClose = performance.now();
   if (entered) { showHud(); if (typeof tryLock === 'function') tryLock(); }
 }
-// the show's pamphlet — same overlay in show mode. No live-print wake, no canvas timer:
-// those belong to the guide alone.
-function openShowBro() {
-  if (panelOpen) closeMint();
-  setBroMode('show'); broWhich = 'show';
-  broOpen = true; panelOpen = true; browrap.classList.add('on');
-  cross.classList.remove('on'); promptEl.classList.remove('on');
-  broDock.classList.remove('on'); sticksEl.classList.remove('on');
-  renderer.domElement.classList.remove('walk');
-  if (controls.isLocked) controls.unlock();
-  document.getElementById('showLeaves').scrollLeft = 0;
-}
-// two pamphlets on the glass: click the back one and it steps forward; click the front one
-// and it opens. G always opens the guide directly, regardless of the stack.
-const showDock = document.getElementById('showDock');
-let frontDock = 'guide';
-function setFrontDock(which) {
-  frontDock = which;
-  broDock.classList.toggle('back', which !== 'guide');
-  showDock.classList.toggle('back', which !== 'show');
-}
-setFrontDock('show');   // the show is what's on — it fronts the stack until the run ends
-broDock.addEventListener('click', e => { e.stopPropagation();
-  if (frontDock !== 'guide') { setFrontDock('guide'); return; } openBrochure(); });
-showDock.addEventListener('click', e => { e.stopPropagation();
-  if (frontDock !== 'show') { setFrontDock('show'); return; } openShowBro(); });
+broDock.addEventListener('click', e => { e.stopPropagation(); openBrochure(); });
 document.getElementById('brox').addEventListener('click', e => { e.stopPropagation(); closeBrochure(); });
 browrap.addEventListener('click', e => { if (e.target === browrap) closeBrochure(); });
 
@@ -3309,11 +3166,7 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyE' && hotTarget) activateHot();
   if (e.code === 'KeyG' && entered) {                    // G toggles the gallery guide (switches from the show)
     if (broWhich === 'guide') closeBrochure();
-    else if (!panelOpen || broWhich === 'show') openBrochure();
-  }
-  if (e.code === 'KeyH' && entered) {                    // H toggles the show pamphlet (switches from the guide)
-    if (broWhich === 'show') closeBrochure();
-    else if (!panelOpen || broWhich === 'guide') openShowBro();
+    else if (!panelOpen) openBrochure();
   }
   if (e.code === 'KeyV' && entered && !panelOpen)        // V: clean view — hide every overlay, art only
     document.body.classList.toggle('clean');
@@ -3575,11 +3428,48 @@ mintwrap.addEventListener('click', e => { if (e.target === mintwrap) closeMint()
 
 // ---- guestbook note: mirrors the mint panel's open/close exactly ----
 const gbwrap = document.getElementById('gbwrap');
-function openGuestbookNote() {
+// ---- THE SHOW BOOK: every show that has ended, and the artists who looked after holders. Nothing here has a clock.
+const pic = (f, t) => '<figure><img src="book-' + f + '.jpg" alt="' + t + '"><figcaption>' + t + '</figcaption></figure>';
+const SHOWBOOK = [   // one entry = one open spread: left page, right page
+  { l: '<div class="bk-plate"><i></i><i></i><i></i><i></i><b>4096</b><span>The show book</span></div>',
+    r: '<p class="bk-lede">What has hung in this room, and who hung it.</p><ol class="bk-toc"><li data-go="1">Show 1<span>System Obeyed vs System Broken</span></li><li data-go="5">Artists who looked out for our holders<span>Lord, Daniel Todd, Cake Nygard</span></li></ol>' },
+  { l: '<div class="bk-title"><span>Show 1</span><h3>System Obeyed vs System Broken</h3><span>October 7 to 12, 2026</span></div>',
+    r: '<p class="bk-drop">The first show I ever put together. Three artists, three nights, one room I built in a browser.</p><p>Half the show was code that follows its own rules until it\u2019s done. The other half was code falling apart, and what\u2019s left after.</p>' },
+  { l: '<div class="bk-pics">' + pic('devour', 'To Live Is To Devour Others') + pic('dopamine', 'Dopamine Overdose') + '</div>',
+    r: '<h3>Ashish</h3><p>He opened it. He asked for almost nothing and never worried about how it would do.</p><p class="bk-date">41 signed the book</p>' },
+  { l: '<div class="bk-pics">' + pic('heviilance', 'Heviilanc\u1EBD') + pic('broken', 'Broken Form') + '</div>',
+    r: '<h3>hmm.labs</h3><p>The second night. It was one of the first times their work was on Ethereum, and I told them early on I wanted the first piece. I won the auction and it\u2019s still mine.</p><p class="bk-date">48 signed the book</p>' },
+  { l: '<div class="bk-pics">' + pic('meadow', 'Sky Meadow 118') + pic('sunset', 'Sunset') + '</div>',
+    r: '<h3>Andrew Mitchell</h3><p>The last one. His Sky Meadows kept building themselves on the wall. He gave two away and left the book open for three days, so people who aren\u2019t on their phone all day had a chance.</p><p class="bk-date">90 signed the book<br>Sky Meadow 118 went to 0x823a\u2026f102<br>Sky Meadow 347 went to 0x44e6\u20260586</p><p>I\u2019d go to bed, wake up, and there\u2019d be more names in the book. That never stopped being strange. Thank you for signing it.</p>' },
+  { l: '<div class="bk-title"><h3>Artists who looked out for our holders</h3></div>',
+    r: '<p>Three artists let 4096 holders in early on their own mints. Their work hung in this room for months.</p><div class="bk-row"><img src="book-lord.jpg" alt=""><div><b>Lord</b><span>Not The Same</span></div></div><div class="bk-row"><img src="book-todd.jpg" alt=""><div><b>Daniel Todd</b><span>The Killers</span></div></div><div class="bk-row"><img src="book-cake.jpg" alt=""><div><b>Cake Nygard</b><span>The End of the World</span></div></div>' },
+];
+const HOUSE_X = 'https://x.com/Tenfin9erz';
+let bookPage = 0;
+['devour', 'dopamine', 'heviilance', 'broken', 'meadow', 'sunset', 'lord', 'todd', 'cake'].forEach(n => setTimeout(() => { new Image().src = 'book-' + n + '.jpg'; }, 9000));   // small copies, fetched once the room is up, so no page opens with a blank picture
+let bookTurning = false;
+function paintBook(n, still) {
+  n = Math.max(0, Math.min(SHOWBOOK.length - 1, n)); if (bookTurning) return;
+  const b = document.getElementById('gbbody'), old = SHOWBOOK[bookPage], now = SHOWBOOK[n], fwd = n > bookPage, turn = !still && n !== bookPage && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('gbnote').classList.add('book'); document.querySelector('#gbnote h2').textContent = 'THE SHOW BOOK';
+  const pg = (side, html) => '<div class="bk-p bk-' + side + '"><div class="bk-in">' + html + '</div></div>', solo = innerWidth < 760, one = s => s.l.includes('bk-pics') ? s.r + s.l : s.l + s.r;   // one page at a time on a phone: the name first, then the pictures
+  const L = solo ? '' : pg('l', turn && fwd ? old.l : now.l), R = solo ? pg('r', one(now)) : pg('r', turn && !fwd ? old.r : now.r);
+  // the leaf in the air: its face is the page you were on, its back is the page you're turning to
+  const leaf = !turn ? '' : solo ? '<div class="bk-leaf solo ' + (fwd ? 'fwd' : 'bwd') + '">' + pg('r', one(fwd ? old : now)) + '</div>' : '<div class="bk-leaf ' + (fwd ? 'fwd' : 'bwd') + '">' + pg('r', fwd ? old.r : now.r) + pg('l back', fwd ? now.l : old.l) + '</div>';
+  b.innerHTML = '<div class="bk">' + L + R + leaf + '</div><div class="bk-nav"><button data-go="' + (n - 1) + '"' + (n ? '' : ' disabled') + '>back</button><i>' + (n + 1) + ' of ' + SHOWBOOK.length + '</i><button data-go="' + (n + 1) + '"' + (n < SHOWBOOK.length - 1 ? '' : ' disabled') + '>next</button></div>';
+  bookPage = n; if (!turn) return; bookTurning = true;
+  setTimeout(() => { bookTurning = false; if (gbwrap.classList.contains('on') && document.getElementById('gbnote').classList.contains('book')) paintBook(n, true); }, 760);
+}
+addEventListener('keydown', e => { if (!gbwrap.classList.contains('on') || !document.getElementById('gbnote').classList.contains('book')) return; if (e.code === 'ArrowRight') paintBook(bookPage + 1); if (e.code === 'ArrowLeft') paintBook(bookPage - 1); });
+function paintNote() {
+  document.querySelector('#gbnote h2').textContent = 'WRITE TO ME'; document.getElementById('gbnote').classList.remove('book');
+  document.getElementById('gbbody').innerHTML = '<p class="lede">Want a piece made for you, want to show your work here, or just want to say hi? Send me a DM.</p><a class="cta" href="' + HOUSE_X + '" target="_blank" rel="noopener">MESSAGE ME ON X</a><p class="note">Opens my profile in a new tab. It goes straight to me.</p>';
+}
+document.getElementById('gbbody').addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g && !g.disabled) { e.stopPropagation(); paintBook(+g.dataset.go); } });
+function openGuestbookNote(which) {
   if (panelOpen) return;
   panelOpen = true; gbwrap.classList.add('on');
-  gbRefresh();   // paint the card's true state on every open (hoisted, defined below)
-  if (!GB_TICK_IV) GB_TICK_IV = setInterval(gbTick, 1000);   // the countdown lives only while the book is open
+  if (which === 'note') paintNote(); else { bookTurning = false; bookPage = 0; paintBook(0, true); }
   cross.classList.remove('on'); promptEl.classList.remove('on'); broDock.classList.remove('on'); sticksEl.classList.remove('on');
   renderer.domElement.classList.remove('walk');
   if (controls.isLocked) controls.unlock();
@@ -3633,7 +3523,7 @@ gvwrap.addEventListener('click', e => { if (e.target === gvwrap) closeGiveaway()
 // its "not yet" state no matter what `active` says, so a half-filled config
 // can never show a signing flow that calls nothing.
 const PATRON = {
-  active: 'andrew',                              // 'ashish' | 'hmm' | 'andrew' | null
+  active: null,                              // 'ashish' | 'hmm' | 'andrew' | null
   // art/still are the LIGHT bay files (base href already points at /gallery/); the
   // full-res masters live behind the metadata, not this card. fromBlock = that
   // edition contract's deploy block (hex string), filled on deploy day — empty
@@ -4019,7 +3909,7 @@ function buildBidBar() {
 // click or press E to bid (a DOM button can't be reached under pointer-lock, a 3D
 // object the crosshair activates can). Same honesty gate as the bar: only once the
 // auction's door is actually open, only at the live bay, nowhere else.
-const interactives = [kScreen, vGlass, vBody, heartArt, ...BENCH_SEATS, guestbookHit].filter(Boolean);   // anything the crosshair can activate (the live lot's bid marker is pushed on at 8pm)
+const interactives = [kScreen, vGlass, vBody, heartArt, ...BENCH_SEATS, guestbookHit, notebookHit].filter(Boolean);   // anything the crosshair can activate (the live lot's bid marker is pushed on at 8pm)
 let bidStand = null;
 function buildBidStand() {
   if (bidStand) return;
@@ -4141,7 +4031,8 @@ function activateHot() {
     seated = true;
     startGlide({ pos: hotTarget.userData.sit.pos, look: hotTarget.userData.sit.look });
   }
-  else if (hotTarget.userData.interactive === 'guestbook') openGuestbookNote();   // honest "not yet" card
+  else if (hotTarget.userData.interactive === 'guestbook') openGuestbookNote();   // the show book
+  else if (hotTarget.userData.interactive === 'notebook') openGuestbookNote('note');
   else if (hotTarget.userData.interactive === 'bid') { if (openAuction) openAuction(); }   // the live lot's own marker
   else openMint();
 }
@@ -4216,12 +4107,7 @@ function step(dt) {
   const o = controls.getObject(), M = 1.1;
   o.position.x = clamp(o.position.x, -RW / 2 + M, RW / 2 - M);
   o.position.z = clamp(o.position.z, -RD / 2 + M, RD / 2 - M); o.position.y = seated ? 1.15 : 1.6;
-  // don't walk through the threshold panel (x -2.3..0.1, z 11.5±0.09 + margin): push out in z
-  if (o.position.x > -2.65 && o.position.x < 0.45 && o.position.z > 11.05 && o.position.z < 11.95)
-    o.position.z = o.position.z > 11.5 ? 11.95 : 11.05;
   // don't walk through the vitrine (z -5.7..-0.3, x ±0.56 + margin)
-  if (Math.abs(o.position.x) < 1.0 && o.position.z > -6.0 && o.position.z < 0.0)
-    o.position.x = Math.sign(o.position.x || 1) * 1.0;
   // solid objects & roped-off strips resolve by LEAST PENETRATION — push out the nearest
   // face so you stop and slide along it. The old single-axis snaps flung you clear across
   // an object (or a rope strip) to the far side when you met an end at an angle: the
@@ -4233,14 +4119,12 @@ function step(dt) {
     if (px < pz) o.position.x = cx + (dx < 0 ? -hx : hx);
     else o.position.z = cz + (dz < 0 ? -hz : hz);
   };
-  // roped-off bays: the strip between the rope (~1.7m off wall) and the wall is forbidden
-  block(-(RW / 2) + 0.95, 0, 0.95, 1.9);     // bay 02, left wall
-  block((RW / 2) - 0.95, 10, 0.95, 1.9);     // bay 06, right wall
-  block((RW / 2) - 0.95, -10, 0.95, 1.9);    // bay 04, right wall
+  block(0, -5.6, 2.75, 1.0);                // colour case
+  block(0, 0.9, 1.12, 1.4);                  // golf print case
   block(-5.6, -16, 1.7, 1.05);               // auction bay rope
-  if (!seated) { block(0, -9, 1.35, 0.45); block(12.6, 0, 0.45, 1.35); }   // benches
+  if (!seated) { block(0, -9, 1.35, 0.45); block(9.6, 1.6, 0.45, 1.35); }   // benches
   block(3.5, 16.0, 0.42, 0.42);              // trashcan
-  block(3.4, 14.4, 0.55, 1.05);              // guest desk (1.6m width runs along z)
+  block(2.9, 9.4, 1.15, 0.78); for (const p of visitors.people) block(p.G.position.x, p.G.position.z, 0.42, 0.42);              // guest desk (1.6m width runs along z)
   if (Math.abs(velocity.x) + Math.abs(velocity.z) > 1.2) { stepTimer += dt; if (stepTimer > 0.42) { stepTimer = 0; playTick(); } }
 }
 
@@ -4254,12 +4138,12 @@ function demoMint() {
 if (DEBUG) {   // diagnostics live only behind ?debug
 window.__paint = (i, r, g, b) => { base[i * 3] = r; base[i * 3 + 1] = g; base[i * 3 + 2] = b; drawCell(i, r, g, b); heroTex.needsUpdate = true; };
 window.__mint = demoMint;
+window.__cam = (x, y, z, lx, ly, lz) => { camera.position.set(x, y, z); camera.lookAt(lx, ly, lz); };
 window.__glitchNow = () => GLITCH_CLOTHS.forEach(c => { c.spike = 0.4; });   // force a cover glitch spike
 window.__coveState = () => [covePulse, coveStrip.material.emissiveIntensity, coveGlowPulse.material.opacity];   // debug, strip at final
 window.__lights = on => { let n = 0; scene.traverse(o => { if (o.isRectAreaLight || o.isSpotLight) { if (!on) { o.userData._i = o.intensity; o.intensity = 0; } else if (o.userData._i !== undefined) o.intensity = o.userData._i; n++; } }); return n; };   // bake A/B tool
 window.__glideTo = n => startGlide(glideTargets[n].view);                                           // debug, strip at final
 window.__glideN = () => glideTargets.length;                                                        // debug, strip at final
-window.__people = () => { if (!PEOPLE_ON) return 'people off'; visitors.forEach(v => v.viewT = Math.min(v.viewT, 0.1)); walker.position.x = -2; return visitors.map(v => [v.state, v.m.position.x.toFixed(1), v.m.position.z.toFixed(1)]); };
 window.__hero = () => { let white = 0, dark = 0, other = 0; for (let i = 0; i < N * N; i++) { const r = base[i*3], g = base[i*3+1], b = base[i*3+2]; if (r === 1 && g === 1 && b === 1) white++; else if (Math.abs(r - 196/255) < .002 && Math.abs(g - 194/255) < .002) dark++; else other++; } return { live: heroLive, white, dark, other }; };
 }
 
@@ -4668,19 +4552,33 @@ function fit() {
 // still headroom above the floor, drop one quality step and wait before judging again.
 let govT = performance.now(), govFrames = 0, govCooldown = 0, fpsShown = 0;
 function governor() {
-  // fps SAMPLING only — quality is fixed at native now, nothing here changes it.
-  // Kept so the status line and ?perf can show a live number.
+  // counts the real speed, and lowers the sharpness a notch if a device stays under 42 frames a second for four seconds in a row
   if (document.hidden) { govT = performance.now(); govFrames = 0; return; }
   govFrames++;
   const now = performance.now();
   if (now - govT < 500) return;
   fpsShown = govFrames * 1000 / (now - govT);
   govT = now; govFrames = 0;
+  if (!entered || panelOpen || DIAL.get('q') || QUALITY <= Q_FLOOR || now - enteredAt < 6000) { slowFor = 0; return; }   // the first seconds are loading, not drawing
+  slowFor = fpsShown < 42 ? slowFor + 1 : 0;
+  if (slowFor >= 8) { slowFor = 0; QUALITY = Math.max(Q_FLOOR, QUALITY - 0.25); applySize(); }
+}
+let slowFor = 0, enteredAt = Infinity;
+document.getElementById('enter').addEventListener('click', () => { if (enteredAt === Infinity) enteredAt = performance.now(); });
+// Sunday Mornings hangs at 960 px. walk up to a photo and it is swapped for the 1800 px one, and let go again when you leave (all eighteen at once is too much for a phone)
+const NEAR_MAX = DIAL.get('near') === '0' ? 0 : IS_TOUCH ? 3 : 6; let nearT = 0;
+function sharpenNear() {
+  if (performance.now() - nearT < 350) return; nearT = performance.now(); const p = camera.position;
+  const d = CLOSE_ART.map(c => [Math.hypot(c.at.x - p.x, c.at.y - p.y, c.at.z - p.z), c]).sort((a, b) => a[0] - b[0]);
+  d.forEach(([m, c], i) => {
+    if (i < NEAR_MAX && m < 5) { if (c.big || c.busy) return; c.busy = true; new THREE.TextureLoader().load(c.url, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; c.big = t; c.busy = false; c.m.map = c.m.emissiveMap = t; }, undefined, () => { c.busy = 'no'; }); }
+    else if (c.big && (m > 6.5 || i >= NEAR_MAX + 2)) { c.m.map = c.m.emissiveMap = c.small; c.big.dispose(); c.big = null; }
+  });
 }
 function animate() {
   requestAnimationFrame(animate);
   fit();
-  governor();
+  governor(); if (entered || SHOOT) sharpenNear();
   const dt = Math.min(clock.getDelta(), 0.05);
   if (!panelOpen && (entered || SHOOT) && !glide) step(dt);   // a glide owns the camera
   if (!glide) cursorLook(dt);
@@ -4692,14 +4590,11 @@ function animate() {
   updateVendHum();
   if (entered && DEBUG) {
     lookEuler.setFromQuaternion(camera.quaternion);
-    lookStat.textContent = `${fpsShown | 0}fps · q${QUALITY} · look: ${controls.isLocked ? 'locked' : (lockBroken ? 'cursor (no lock)' : 'cursor')} · yaw ${(lookEuler.y * 57.3).toFixed(0)}°${peopleDead ? ' · people:ERR' : ''}`;
+    lookStat.textContent = `${fpsShown | 0}fps · q${QUALITY} · look: ${controls.isLocked ? 'locked' : (lockBroken ? 'cursor (no lock)' : 'cursor')} · yaw ${(lookEuler.y * 57.3).toFixed(0)}°`;
     lookStat.classList.add('on');
   } else lookStat.classList.remove('on');
   stepFlashes(dt); stepCove(dt); stepMedia(); stepGlitch(dt); stepPlotter(dt); stepSign();
-  // people are AMBIENT — isolated so a fault in them can never take down look/walk/render.
-  // Not silent: logs loudly once and flags the status line (see CRAFT: report the true state).
-  if (PEOPLE_ON && !peopleDead) { try { stepPeople(dt, performance.now() / 1000); } catch (err) {
-    peopleDead = true; console.error('AMBIENT PEOPLE DISABLED:', err); } }
+  if (!calm && !visitorsOff && !(DEBUG && window.__hold)) try { visitors.step(dt); } catch (err) { visitorsOff = true; console.error('visitors stopped:', err); }   // a fault in them must never take the room down
   rayTimer += dt; if (rayTimer > 0.1) { rayTimer = 0; if (!panelOpen) checkHover(); }
   // (the demo ticker is GONE: it painted random fake trades onto what is now the
   //  real artwork. Flashes now come only from loadHeroCanvas seeing real mints.)
