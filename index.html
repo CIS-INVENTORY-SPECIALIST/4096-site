@@ -82,7 +82,7 @@
   body.touch #pixhud .rows div{white-space:nowrap;}
   #prompt{position:fixed;left:50%;top:calc(50% + 34px);transform:translateX(-50%);font-size:10.5px;
     letter-spacing:.18em;color:#fff;background:rgba(22,22,26,.72);padding:8px 16px;border-radius:20px;
-    pointer-events:none;opacity:0;transition:opacity .2s;z-index:6;text-indent:.18em;}
+    pointer-events:none;opacity:0;transition:opacity .2s;z-index:6;text-indent:.18em;text-transform:uppercase;white-space:nowrap;}
   #prompt.on{opacity:1;}
   #mute{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));z-index:8;width:38px;height:38px;border-radius:50%;
     background:rgba(22,22,26,.55);color:#f1f1f3;border:none;cursor:pointer;font-size:16px;
@@ -239,7 +239,7 @@
   #gbbody{max-height:min(70vh,640px);overflow-y:auto;}
   #gbnote.book{width:min(940px,95vw);max-height:none;overflow:visible;background:none;border:none;box-shadow:none;padding:0;} #gbnote.book h2{display:none;} #gbnote.book #gbbody{max-height:none;overflow:visible;}
   #gbnote.book .x{top:-38px;right:0;color:#efe8d8;font-size:22px;}
-  .bk{position:relative;display:flex;height:min(590px,74vh);perspective:2200px;background:#33271d;border-radius:5px;padding:9px 10px 11px;box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.07);}
+  .bk{position:relative;display:flex;height:min(590px,74vh);perspective:2200px;background:#26262a;border-radius:5px;padding:9px 10px 11px;box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.07);}
   .bk-p{position:relative;flex:1;min-width:0;height:100%;overflow:hidden;background-color:#f1ebdc;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23p)'/%3E%3C/svg%3E");}
   .bk-p::after{content:'';position:absolute;inset:0;pointer-events:none;} .bk-l{border-radius:3px 0 0 3px;box-shadow:-2px 0 0 #e2dac8,-4px 0 0 #cfc6b2;} .bk-r{border-radius:0 3px 3px 0;box-shadow:2px 0 0 #e2dac8,4px 0 0 #cfc6b2;}
   .bk-l::after{background:linear-gradient(270deg,rgba(50,34,18,.38),rgba(50,34,18,.10) 5%,transparent 17%);} .bk-r::after{background:linear-gradient(90deg,rgba(50,34,18,.38),rgba(50,34,18,.10) 5%,transparent 17%);}
@@ -319,7 +319,7 @@
 <div id="vig"></div>
 <div id="cross"></div>
 <div id="lookstat"></div>
-<div id="prompt">CLICK TO OPEN</div>
+<div id="prompt"></div>
 <div id="pixhud"><div class="sw"></div><div class="rows">
   <div><b id="ph-id">—</b> <span class="dim" id="ph-xy"></span></div>
   <div class="dim" id="ph-state">—</div>
@@ -673,7 +673,6 @@ const IS_TOUCH = navigator.maxTouchPoints > 0 && matchMedia('(pointer:coarse)').
 if (IS_TOUCH) {
   document.body.classList.add('touch');
   document.getElementById('hint').textContent = 'STICKS MOVE & LOOK · TAP A PIECE';
-  document.getElementById('prompt').textContent = 'TAP TO OPEN';
   document.querySelector('#enter .go').textContent = 'TAP TO ENTER';
   document.querySelector('#enter .keys').textContent = 'LEFT STICK to move · RIGHT STICK to look';
 }
@@ -1278,32 +1277,23 @@ hp.position.set(HS / 2 + 1.0, -0.75, 0.01); heroGrp.add(hp);
 // ---- MINT KIOSK: floor stand + angled screen beside the hero ----
 const kiosk = new THREE.Group(); kiosk.position.set(8.9, 0, -14.4); kiosk.rotation.y = -0.55; scene.add(kiosk);
 contactShadow(kiosk, 0, 0, 0.42);
-const postMat = new THREE.MeshStandardMaterial({ color: 0x2a2a30, roughness: 0.42, metalness: 0.55 });
-const kBase = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.05, 28), postMat);
-kBase.position.y = 0.025; kBase.castShadow = true; kiosk.add(kBase);
-const kPost = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.05, 20), postMat);
-kPost.position.y = 0.55; kPost.castShadow = true; kiosk.add(kPost);
 function kioskScreenTex() {
   // paper card on the stand, in the site's own language: mono data, hairline rule, ink on
   // paper. Drawn at 2x (1024px) — at 512 the type went soft at reading distance.
   const c = document.createElement('canvas'); c.width = 1024; c.height = 768; const g = c.getContext('2d');
   g.fillStyle = '#eeeeea'; g.fillRect(0, 0, 1024, 768);
   g.strokeStyle = '#d2d2ca'; g.lineWidth = 8; g.strokeRect(12, 12, 1000, 744);
-  g.fillStyle = '#1b1b19'; g.font = '500 56px "IBM Plex Mono", monospace'; g.textAlign = 'center';
-  g.letterSpacing = '16px';
-  g.fillText('MINT A PIXEL', 512, 280);
-  g.fillStyle = '#d2d2ca'; g.fillRect(292, 340, 440, 4);
-  g.fillStyle = '#1b1b19'; g.font = '400 48px "IBM Plex Mono", monospace'; g.letterSpacing = '4px';
-  g.fillText(`${painted ?? '\u2014'} / ${TOTAL}`, 512, 444);
-  g.fillStyle = '#84847c'; g.font = '400 32px "IBM Plex Mono", monospace';
-  g.fillText(IS_TOUCH ? 'look here and tap' : 'look here and click', 512, 532);
+  g.textAlign = 'center'; [['#a02f1c', 0, 0], ['#2c6338', 1, 0], ['#283a86', 0, 1], ['#ffffff', 1, 1]].forEach(([k, a, b]) => { g.fillStyle = k; g.fillRect(445 + a * 72, 118 + b * 72, 62, 62); if (k === '#ffffff') { g.strokeStyle = '#b9b7ae'; g.lineWidth = 3; g.strokeRect(446.5 + a * 72, 119.5 + b * 72, 59, 59); } });
+  g.fillStyle = '#1b1b19'; g.font = '400 112px "Libre Baskerville", Georgia, serif'; g.fillText('Mint a Pixel', 512, 428);
+  g.fillStyle = '#c4c3ba'; g.fillRect(312, 494, 400, 4);
+  g.fillStyle = '#4c4c46'; g.font = '400 44px "IBM Plex Mono", monospace'; g.letterSpacing = '3px'; g.fillText(`${painted ?? '\u2014'} / ${TOTAL} minted`, 512, 588); g.letterSpacing = '0px';
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 const kScreenMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: kioskScreenTex(), emissiveIntensity: 0.85, roughness: 1 });   // 1.1 washed to blank white at oblique angles
-const kScreen = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.46, 0.04),
+const kScreen = new THREE.Mesh(new THREE.BoxGeometry(0.544, 0.408, 0.008),
   [null, null, null, null, kScreenMat, null].map(m => m || new THREE.MeshStandardMaterial({ color: 0x1c1c22, roughness: 0.45, metalness: 0.4 })));
 document.fonts.ready.then(() => { kScreenMat.emissiveMap = kioskScreenTex(); kScreenMat.needsUpdate = true; });  // redraw once Plex Mono is real
-kScreen.position.set(0, 1.16, 0); kScreen.rotation.x = -0.36; kScreen.castShadow = true;
+const LEAN = 0.44; kScreen.position.set(0, 0.985 + 0.235 * Math.cos(LEAN) + 0.016 * Math.sin(LEAN), 0.13 - 0.235 * Math.sin(LEAN) + 0.016 * Math.cos(LEAN)); kScreen.rotation.x = -LEAN;
 kScreen.userData.interactive = 'mint';
 kiosk.add(kScreen);
 
@@ -1806,72 +1796,77 @@ let guestbookHit = null, notebookHit = null;   // the book's raycast target — 
   const desk = new THREE.Group(); desk.position.set(2.9, 0, 9.4);
   desk.rotation.y = -0.34;   // right of the entry, facing the aisle, the bin at its door-side end
   scene.add(desk);
-  const toe = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.08, 0.52), legMat);
-  toe.position.y = 0.04; desk.add(toe);                                  // recessed toe-kick: the monolith floats
-  const bodyD = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.86, 0.6), oakMat);
-  bodyD.position.y = 0.51; bodyD.castShadow = true; desk.add(bodyD);
-  const inlay = new THREE.Mesh(new THREE.BoxGeometry(1.61, 0.012, 0.015), brassMat);
-  inlay.position.set(0, 0.16, 0.30); desk.add(inlay);                    // brass line low, under the logo
-  // the 4096 mark, front centre: the 2×2 brand pixels over the wordmark — same motif as
-  // the gallery guide's cover. Canvas-baked, redrawn once the real serif loads.
-  {
-    const lc = document.createElement('canvas'); lc.width = 256; lc.height = 200;
-    const lg = lc.getContext('2d');
-    const drawLogo = () => {
-      lg.clearRect(0, 0, 256, 200);
-      const cols = ['#a02f1c', '#2c6338', '#283a86', '#efede7'];
-      const s = 44, gap = 6, ox = (256 - s * 2 - gap) / 2, oy = 16;
-      [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([cx, cy], i) => {
-        lg.fillStyle = cols[i]; lg.fillRect(ox + cx * (s + gap), oy + cy * (s + gap), s, s); });
-      lg.fillStyle = '#2a2622'; lg.textAlign = 'center';
-      lg.font = '400 46px "Libre Baskerville", Georgia, serif';
-      lg.fillText('4096', 128, 176);
-    };
-    drawLogo();
-    const lt = new THREE.CanvasTexture(lc); lt.colorSpace = THREE.SRGBColorSpace; lt.anisotropy = 4;
-    document.fonts.ready.then(() => { drawLogo(); lt.needsUpdate = true; });
-    const mark = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.33),
-      new THREE.MeshStandardMaterial({ map: lt, transparent: true, roughness: 0.9 }));
-    mark.position.set(0, 0.56, 0.302); desk.add(mark);
-  }
-  const riser = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.08, 0.07), oakMat);
-  riser.position.set(0, 0.965, -0.285); riser.castShadow = true; desk.add(riser);   // back rail closes the slab's tilt gap
-  // the angled signing surface and everything on it tilt together
-  const top = new THREE.Group(); top.position.y = 0.975; top.rotation.x = -0.14; desk.add(top);
-  const slab = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.05, 0.64), oakMat);
-  slab.castShadow = true; top.add(slab);
-  const ledge = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.018, 0.035), brassMat);
-  ledge.position.set(0, 0.034, 0.285); top.add(ledge);                   // pen rest doubles as the book stop
-  const book = new THREE.Group(); book.position.set(0, 0.045, 0.0); book.rotation.y = 0.05;
-  book.userData.guestbook = true; top.add(book);                         // the future sign-in wires to THIS
-  // opens the show book.
-  // opacity-0 (NOT visible=false — the raycaster skips invisible objects) box over the book.
-  guestbookHit = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.16, 0.42),
-    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
-  guestbookHit.position.set(0, 0.09, 0.0);
-  guestbookHit.userData.interactive = 'guestbook'; top.add(guestbookHit);
-  const cover = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.012, 0.34),
-    new THREE.MeshStandardMaterial({ color: 0x3a3028, roughness: 0.8 }));
-  book.add(cover);
-  const pageMat = new THREE.MeshStandardMaterial({ color: 0xf6f3ea, roughness: 0.95 });
-  [-0.112, 0.112].forEach(px => { const pg = new THREE.Mesh(new THREE.BoxGeometry(0.215, 0.018, 0.31), pageMat);
-    pg.position.set(px, 0.014, 0); book.add(pg); });
-  // a small notebook and a pencil: write to the house
-  const nb = new THREE.Group(); nb.position.set(0.56, 0.036, 0.02); nb.rotation.y = -0.16; top.add(nb);
-  const nbCover = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.016, 0.34), new THREE.MeshStandardMaterial({ color: 0x8c3340, roughness: 0.75 })); nb.add(nbCover);
-  const nbPage = new THREE.Mesh(new THREE.BoxGeometry(0.235, 0.012, 0.325), new THREE.MeshStandardMaterial({ color: 0xf6f3ea, roughness: 0.95 })); nbPage.position.set(0.004, 0.012, 0); nb.add(nbPage);
-  const nc = document.createElement('canvas'); nc.width = 256; nc.height = 352; const ng = nc.getContext('2d');
-  const drawNote = () => { ng.fillStyle = '#f6f3ea'; ng.fillRect(0, 0, 256, 352); ng.strokeStyle = 'rgba(60,80,110,.22)'; ng.lineWidth = 1.5; for (let y = 96; y < 340; y += 30) { ng.beginPath(); ng.moveTo(18, y); ng.lineTo(240, y); ng.stroke(); } ng.fillStyle = '#26241f'; ng.textAlign = 'center'; ng.font = 'italic 400 38px "Libre Baskerville", Georgia, serif'; ng.fillText('write to me', 128, 62); };
-  drawNote(); const nt = new THREE.CanvasTexture(nc); nt.colorSpace = THREE.SRGBColorSpace; nt.anisotropy = 8; document.fonts.ready.then(() => { drawNote(); nt.needsUpdate = true; });
-  const nbTop = new THREE.Mesh(new THREE.PlaneGeometry(0.232, 0.32), new THREE.MeshStandardMaterial({ map: nt, roughness: 0.95 })); nbTop.rotation.x = -Math.PI / 2; nbTop.position.set(0.004, 0.0185, 0); nb.add(nbTop);
-  const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.24, 8), new THREE.MeshStandardMaterial({ color: 0xb08432, roughness: 0.5 })); pen.rotation.set(Math.PI / 2, 0, 0.5); pen.position.set(0.17, 0.012, 0.02); nb.add(pen);
-  notebookHit = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.18, 0.56), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); notebookHit.position.set(0.56, 0.09, 0.02); notebookHit.userData.interactive = 'notebook'; top.add(notebookHit);
-  // the show book says what it is from standing height
-  const bc = document.createElement('canvas'); bc.width = 512; bc.height = 352; const bg = bc.getContext('2d');
-  const drawBook = () => { bg.fillStyle = '#f6f3ea'; bg.fillRect(0, 0, 512, 352); bg.fillStyle = 'rgba(0,0,0,.10)'; bg.fillRect(252, 0, 8, 352); bg.textAlign = 'center'; bg.fillStyle = '#26241f'; bg.font = '400 40px "Libre Baskerville", Georgia, serif'; bg.fillText('The', 384, 128); bg.fillText('show book', 384, 178); bg.fillStyle = '#8a867d'; bg.font = '400 17px "IBM Plex Mono", monospace'; bg.fillText('OPEN ME', 384, 232); bg.fillStyle = '#d8d3c6'; for (let y = 70; y < 300; y += 22) bg.fillRect(40, y, 150 + (y * 7) % 46, 3); };
-  drawBook(); const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; bt.anisotropy = 8; document.fonts.ready.then(() => { drawBook(); bt.needsUpdate = true; });
-  const bookTop = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.305), new THREE.MeshStandardMaterial({ map: bt, roughness: 0.95 })); bookTop.rotation.x = -Math.PI / 2; bookTop.position.set(0, 0.0245, 0); book.add(bookTop);
+  const add = (p, g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+  const std = (color, roughness, metalness = 0, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...more });
+  // the desk speaks the same language as the glass cases: charcoal body, oak top with the same overhang
+  add(desk, new THREE.BoxGeometry(1.42, 0.08, 0.46), legMat, 0, 0.04);
+  add(desk, new THREE.BoxGeometry(1.5, 0.86, 0.54), std(0x232328, 0.6, 0.2), 0, 0.51);
+  add(desk, new THREE.BoxGeometry(1.62, 0.06, 0.66), oakMat, 0, 0.97);
+  const print = (W, H, w, d, draw, mat = {}) => {   // lettering drawn once now and again when the real serif is in (a fresh canvas each time)
+    const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; draw(c.getContext('2d'), W, H); return c; };
+    const t = new THREE.CanvasTexture(mk()); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; document.fonts.ready.then(() => { t.image = mk(); t.needsUpdate = true; });
+    return new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2, ...mat }));
+  };
+  const INKS = ['#a02f1c', '#2c6338', '#283a86', '#efede7'];
+  const squares = (g, cx, y, s, gap, inks = INKS) => [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([a, b], i) => { g.fillStyle = inks[i]; g.fillRect(cx - s - gap / 2 + a * (s + gap), y + b * (s + gap), s, s); });
+  const mark = print(512, 400, 0.31, 0.242, g => { g.clearRect(0, 0, 512, 400); squares(g, 256, 32, 88, 12); g.fillStyle = '#e9e4d8'; g.textAlign = 'center'; g.font = '400 92px "Libre Baskerville", Georgia, serif'; g.fillText('4096', 256, 352); });
+  mark.position.set(0, 0.56, 0.2705); desk.add(mark);
+
+  // book cloth: a fine weave, the same swatch dyed two colours
+  const weave = document.createElement('canvas'); weave.width = weave.height = 128; { const g = weave.getContext('2d'); g.fillStyle = '#e2e2e2'; g.fillRect(0, 0, 128, 128); let s = 96; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let y = 0; y < 128; y += 4) for (let x = 0; x < 128; x += 4) { const up = (x + y) / 4 % 2, v = (up ? 226 : 150) + r() * 29 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, y, up ? 4 : 3, up ? 3 : 4); } }
+  const cloth = new THREE.CanvasTexture(weave); cloth.wrapS = cloth.wrapT = THREE.RepeatWrapping; cloth.anisotropy = 16;
+  const leaves = document.createElement('canvas'); leaves.width = 64; leaves.height = 256; { const g = leaves.getContext('2d'); g.fillStyle = '#ece5d4'; g.fillRect(0, 0, 64, 256); let s = 40; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let y = 0; y < 256; y += 7) { g.fillStyle = `rgba(82,64,40,${0.16 + r() * 0.42})`; g.fillRect(0, y, 64, 2 + r() * 2); } }
+  const edge = new THREE.CanvasTexture(leaves); edge.wrapS = edge.wrapT = THREE.RepeatWrapping; edge.colorSpace = THREE.SRGBColorSpace; edge.anisotropy = 16;
+  const paper = std(0xb9ae98, 0.95, 0, { map: edge });
+  const uvs = (geo, f) => { const p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, ...f(p.getX(i), p.getY(i), p.getZ(i))); return geo; };
+  const dye = c => std(c, 0.86, 0, { map: cloth, bumpMap: cloth, bumpScale: 1.4 });
+  const onCloth = (x, y, z) => [(x + y) / 0.075, z / 0.075];
+
+  // each book sits on a low oak rest, tipped toward whoever is reading it
+  const TILT = 0.19;
+  const rest = (x, w, d) => { const D = d + 0.05, W = w + 0.05, s = new THREE.Shape([[-D / 2, 0], [D / 2, 0], [D / 2, 0.01], [-D / 2, 0.01 + D * Math.tan(TILT)]].map(p => new THREE.Vector2(...p)));
+    const geo = new THREE.ExtrudeGeometry(s, { depth: W, bevelEnabled: false }).translate(0, 0, -W / 2).rotateY(-Math.PI / 2); uvs(geo, (a, b, c) => [a / 1.3 + x, (b * 1.6 + c) / 1.3 + 0.4]); add(desk, geo, oakMat, x, 1.0, 0);
+    const sh = contactShadow(desk, x, 0, 0.5, W * 1.02, D * 1.05, 0.2); sh.position.y = 1.0012;
+    const g = new THREE.Group(); g.position.set(x, 1.01 + D / 2 * Math.tan(TILT), 0); g.rotation.x = TILT; desk.add(g);
+    const lip = new THREE.BoxGeometry(W, 0.013, 0.008); add(g, uvs(lip, (a, b, c) => [a / 1.3 + 0.2, (b + c) / 1.3]), oakMat, 0, 0.0055, D / 2 / Math.cos(TILT) - 0.004); return g; };
+
+  // SHOW BOOK: a cloth hardcover. boards, a rounded spine, the groove beside it, pages set in from the edge, a ribbon
+  { const w = 0.34, d = 0.42, t = 0.046, c = 0.004, g = rest(-0.27, w, d), s = new THREE.Shape();
+    s.moveTo(w, 0); s.lineTo(0.008, 0); s.bezierCurveTo(-0.010, t * 0.12, -0.010, t * 0.88, 0.008, t); s.lineTo(0.013, t); s.quadraticCurveTo(0.019, t - 0.0042, 0.025, t); s.lineTo(w, t); s.lineTo(w, t - c); s.lineTo(0.008, t - c); s.lineTo(0.008, c); s.lineTo(w, c); s.closePath();
+    const bev = { bevelEnabled: true, bevelSize: 0.0009, bevelOffset: -0.0009, bevelThickness: 0.0009, bevelSegments: 2, curveSegments: 20 };
+    add(g, uvs(new THREE.ExtrudeGeometry(s, { depth: d, ...bev }).translate(-w / 2, 0, -d / 2), onCloth), dye(0x555250));
+    const f = w - 0.006, pg = new THREE.Shape(); pg.moveTo(0.006, c); pg.lineTo(f, c); pg.quadraticCurveTo(f - 0.008, t / 2, f, t - c); pg.lineTo(0.006, t - c); pg.closePath();
+    add(g, uvs(new THREE.ExtrudeGeometry(pg, { depth: d - 0.012, bevelEnabled: false, curveSegments: 10 }).translate(-w / 2, 0, -(d - 0.012) / 2), (x, y, z) => [(x + z) * 6, y / t]), paper);
+    const top = print(1024, 1400, w - 0.032, d - 0.004, (q, W, H) => { q.clearRect(0, 0, W, H); q.strokeStyle = 'rgba(0,0,0,.42)'; q.lineWidth = 7; q.strokeRect(60, 60, W - 120, H - 120); q.strokeStyle = 'rgba(255,255,255,.10)'; q.lineWidth = 3; q.strokeRect(65, 65, W - 130, H - 130);
+      q.shadowColor = 'rgba(0,0,0,.55)'; q.shadowOffsetY = -4; q.shadowBlur = 3; squares(q, W / 2, 250, 104, 14, ['#c8402a', '#3f8a50', '#3c55bd', '#efe6cf']); q.fillStyle = '#efe6cf'; q.textAlign = 'center'; q.font = '400 214px "Libre Baskerville", Georgia, serif'; q.fillText('Show', W / 2, 800); q.fillText('Book', W / 2, 1050); }, { roughness: 0.42, metalness: 0.15 });
+    top.rotation.x = -Math.PI / 2; top.position.set(0.014, t + 0.0004, 0); g.add(top);
+    const rb = new THREE.PlaneGeometry(0.008, 1, 1, 24), rp = rb.attributes.position, path = new THREE.CatmullRomCurve3([[0, t * 0.5, d / 2 - 0.02], [0, t * 0.5, d / 2 - 0.002], [0.002, t * 0.34, d / 2 + 0.006], [0.007, 0.010, d / 2 + 0.010], [0.016, 0.0165, d / 2 + 0.022], [0.020, 0.004, d / 2 + 0.034], [0.022, -0.012, d / 2 + 0.040]].map(p => new THREE.Vector3(...p)));
+    for (let i = 0; i < rp.count; i++) { const k = 0.5 - rp.getY(i), q = path.getPoint(k), sx = Math.sign(rp.getX(i)); rp.setXYZ(i, q.x + sx * 0.004, q.y, q.z - (i >= rp.count - 2 ? sx * 0.004 : 0)); } rb.computeVertexNormals();
+    add(g, rb, std(0xa02f1c, 0.6, 0, { side: THREE.DoubleSide }), -0.055);
+    guestbookHit = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.09, d + 0.05), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));   // opacity 0, not hidden: the crosshair skips hidden things
+    guestbookHit.position.y = 0.04; guestbookHit.userData.interactive = 'guestbook'; g.add(guestbookHit); }
+
+  // THE NOTEBOOK: smaller, round corners, an elastic, in the green of the photo wall. a pen beside it
+  { const w = 0.235, d = 0.32, t = 0.024, c = 0.0028, g = rest(0.22, w, d);
+    const slabOf = (x0, x1, dd, r, th, y) => { const s = new THREE.Shape(), z = dd / 2; s.moveTo(x0, -z); s.lineTo(x1 - r, -z); s.quadraticCurveTo(x1, -z, x1, -z + r); s.lineTo(x1, z - r); s.quadraticCurveTo(x1, z, x1 - r, z); s.lineTo(x0, z); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: th, bevelEnabled: false, curveSegments: 10 }).rotateX(-Math.PI / 2).translate(0, y, 0); };
+    const green = dye(0x35604a);
+    add(g, uvs(slabOf(-w / 2 + 0.004, w / 2, d, 0.016, c, 0), onCloth), green); add(g, uvs(slabOf(-w / 2 + 0.004, w / 2, d, 0.016, c, t - c), onCloth), green);
+    const sp = new THREE.Shape(); sp.moveTo(0.0042, 0); sp.bezierCurveTo(-0.004, t * 0.1, -0.004, t * 0.9, 0.0042, t); sp.closePath(); add(g, uvs(new THREE.ExtrudeGeometry(sp, { depth: d, bevelEnabled: false, curveSegments: 16 }).translate(-w / 2, 0, -d / 2), onCloth), green);
+    add(g, uvs(slabOf(-w / 2 + 0.004, w / 2 - 0.004, d - 0.008, 0.013, t - 2 * c, c), (x, y, z) => [(x + z) * 6, y / t]), paper);
+    const band = std(0x15261d, 0.75); add(g, new THREE.BoxGeometry(0.007, 0.0012, d + 0.0024), band, w / 2 - 0.026, t + 0.0006); [-1, 1].forEach(k => add(g, new THREE.BoxGeometry(0.007, t + 0.001, 0.0012), band, w / 2 - 0.026, t / 2, k * (d / 2 + 0.0006)));
+    const top = print(800, 1220, 0.190, 0.29, (q, W, H) => { q.clearRect(0, 0, W, H); q.shadowColor = 'rgba(0,0,0,.5)'; q.shadowOffsetY = -4; q.shadowBlur = 3; q.fillStyle = '#efe6cf'; q.textAlign = 'center'; q.font = '400 128px "Libre Baskerville", Georgia, serif'; q.fillText('Talk to', W / 2, 560); q.fillText('tenfin9ers', W / 2, 720); }, { roughness: 0.42, metalness: 0.15 });
+    top.rotation.x = -Math.PI / 2; top.position.set(-0.014, t + 0.0004, 0); g.add(top);
+    notebookHit = new THREE.Mesh(new THREE.BoxGeometry(w + 0.18, 0.10, d + 0.06), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); notebookHit.position.set(0.05, 0.03, 0); notebookHit.userData.interactive = 'notebook'; g.add(notebookHit);
+    const pen = new THREE.Group(), lac = std(0x17171b, 0.22, 0.1); pen.position.set(0.435, 1.0066, 0.03); desk.add(pen); const rod = (r0, r1, l, z, m) => add(pen, new THREE.CylinderGeometry(r0, r1, l, 24).rotateX(Math.PI / 2), m, 0, 0, z);
+    rod(0.0064, 0.0064, 0.062, -0.040, lac); rod(0.0066, 0.0066, 0.004, -0.007, brassMat); rod(0.0052, 0.0060, 0.060, 0.025, lac); rod(0.0030, 0.0052, 0.010, 0.060, brassMat); rod(0.0056, 0.0050, 0.004, -0.073, brassMat);
+    add(pen, new THREE.BoxGeometry(0.0022, 0.0016, 0.040), brassMat, 0, 0.0078, -0.050); const ps = contactShadow(desk, 0.437, 0.03, 0.5, 0.022, 0.13, 0.22); ps.position.y = 1.0014; }
   contactShadow(desk, 0, 0, 1.0, 1.05, 0.5);
+
+  // the mint stand, built from the same parts: charcoal plinth, oak top, the card in an oak frame on a solid wedge
+  { const H = 0.47, char = std(0x232328, 0.6, 0.2); add(kiosk, new THREE.BoxGeometry(0.50, 0.08, 0.32), legMat, 0, 0.04); add(kiosk, new THREE.BoxGeometry(0.58, 0.85, 0.40), char, 0, 0.505); add(kiosk, new THREE.BoxGeometry(0.70, 0.05, 0.52), oakMat, 0, 0.955);
+    const frame = add(kiosk, new THREE.BoxGeometry(0.61, H, 0.026), oakMat, 0, 0.985 + H / 2 * Math.cos(LEAN), 0.13 - H / 2 * Math.sin(LEAN)); frame.rotation.x = -LEAN;
+    const wd = new THREE.Shape([[0.118, 0.98], [0.118 - H * 0.94 * Math.sin(LEAN), 0.98 + H * 0.94 * Math.cos(LEAN)], [0.118 - H * 0.94 * Math.sin(LEAN) - 0.02, 0.98]].map(p => new THREE.Vector2(...p))); add(kiosk, new THREE.ExtrudeGeometry(wd, { depth: 0.54, bevelEnabled: false }).translate(0, 0, -0.27).rotateY(-Math.PI / 2), char); }
 }
 const vit = new THREE.Group(); vit.position.set(0, 0, -5.6); vit.rotation.y = -Math.PI / 2; scene.add(vit);   // lies across the room like the bench, cards toward whoever walks in, near the canvas it explains
 contactShadow(vit, 0, 0, 1.0, 0.72, 2.5);
@@ -2525,7 +2520,7 @@ function tag(title, by, w) {   // the small card beside a piece
   draw(g0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; inkReady.then(() => { const c2 = document.createElement('canvas'); c2.width = c.width; c2.height = c.height; draw(c2.getContext('2d')); t.image = c2; t.needsUpdate = true; });   // a fresh canvas: the first one keeps the stand-in italic it was drawn with
   return new THREE.Mesh(new THREE.PlaneGeometry(w, w * c.height / 512), new THREE.MeshBasicMaterial({ map: t, color: 0xdedad0 }));
 }
-const CEIL = { paint: [1.0, 0.985, 0.955], base: 0.62, lift: 0.36 }, DAY = { power: 1.12, tight: 1.8 }, SATIN = { face: 0.025, edge: 0.32 }, OAK = 0xb28a5e, BLOCKERS = [[0, -5.6, 4.6, 1.0, 0.78, '0.02', 0], [0, 0.9, 1.4, 1.95, 0.78, '0.02', 0], [2.9, 9.4, 1.6, 0.6, 1.0, '0.17, 0.11, 0.06', -0.34]];
+const CEIL = { paint: [1.0, 0.985, 0.955], base: 0.62, lift: 0.36 }, DAY = { power: 1.12, tight: 1.8 }, SATIN = { face: 0.025, edge: 0.32 }, OAK = 0xb28a5e, BLOCKERS = [[0, -5.6, 4.6, 1.0, 0.78, '0.02', 0], [0, 0.9, 1.4, 1.95, 0.78, '0.02', 0], [2.9, 9.4, 1.6, 0.6, 1.0, '0.02', -0.34]];
 const CLOSE_ART = [];
 function wallGroup(side, z) { const g = new THREE.Group(); g.position.set(side * (RW / 2 - 0.004), 0, z); g.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2; scene.add(g); return g; }
 const wallSpot = (side, z, x, y, back) => { const wz = z + (side === -1 ? -x : x); return { pos: [side * (LX - back), Math.min(1.75, Math.max(1.45, y)), wz], look: [side * LX, y, wz] }; };
@@ -3146,7 +3141,7 @@ function openWizard() {
   // device-aware control lines
   const rows = IS_TOUCH ? [
     ['MOVE', 'left stick'], ['LOOK', 'right stick'],
-    ['VIEW A PIECE', 'tap it'], ['GALLERY GUIDE', 'pamphlet, top right'],
+    ['VIEW A PIECE', 'tap it'], ['GALLERY GUIDE', 'pamphlet, top left'],
   ] : [
     ['MOVE', 'WASD / arrows'], ['LOOK', 'move the mouse'],
     ['VIEW A PIECE', 'click it'], ['GALLERY GUIDE', 'G · or the pamphlet'],
@@ -3508,7 +3503,7 @@ const gbwrap = document.getElementById('gbwrap');
 // ---- THE SHOW BOOK: every show that has ended, and the artists who looked after holders. Nothing here has a clock.
 const pic = (f, t) => '<figure><img src="book-' + f + '.jpg" alt="' + t + '"><figcaption>' + t + '</figcaption></figure>';
 const SHOWBOOK = [   // one entry = one open spread: left page, right page
-  { l: '<div class="bk-plate"><i></i><i></i><i></i><i></i><b>4096</b><span>The show book</span></div>',
+  { l: '<div class="bk-plate"><i></i><i></i><i></i><i></i><b>4096</b><span>Show Book</span></div>',
     r: '<p class="bk-lede">What has hung in this room, and who hung it.</p><ol class="bk-toc"><li data-go="1">Show 1<span>System Obeyed vs System Broken</span></li><li data-go="5">Artists who looked out for our holders<span>Lord, Daniel Todd, Cake Nygard</span></li></ol>' },
   { l: '<div class="bk-title"><span>Show 1</span><h3>System Obeyed vs System Broken</h3><span>October 7 to 12, 2026</span></div>',
     r: '<p class="bk-drop">The first show I ever put together. Three artists, three nights, one room I built in a browser.</p><p>Half the show was code that follows its own rules until it\u2019s done. The other half was code falling apart, and what\u2019s left after.</p>' },
@@ -3539,7 +3534,7 @@ function paintBook(n, still) {
 }
 addEventListener('keydown', e => { if (!gbwrap.classList.contains('on') || !document.getElementById('gbnote').classList.contains('book')) return; if (e.code === 'ArrowRight') paintBook(bookPage + 1); if (e.code === 'ArrowLeft') paintBook(bookPage - 1); });
 function paintNote() {
-  document.querySelector('#gbnote h2').textContent = 'WRITE TO ME'; document.getElementById('gbnote').classList.remove('book');
+  document.querySelector('#gbnote h2').textContent = 'TALK TO TENFIN9ERS'; document.getElementById('gbnote').classList.remove('book');
   document.getElementById('gbbody').innerHTML = '<p class="lede">Want a piece made for you, want to show your work here, or just want to say hi? Send me a DM.</p><a class="cta" href="' + HOUSE_X + '" target="_blank" rel="noopener">MESSAGE ME ON X</a><p class="note">Opens my profile in a new tab. It goes straight to me.</p>';
 }
 document.getElementById('gbbody').addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g && !g.disabled) { e.stopPropagation(); paintBook(+g.dataset.go); } });
@@ -4029,6 +4024,7 @@ if (DEBUG) window.__show = { SHOW, rebuild: () => { buildBidBar(); buildBidStand
 // ---- crosshair interaction (kiosk) ----
 const ray = new THREE.Raycaster();
 const centre = new THREE.Vector2(0, 0);
+const NAMES = { mint: 'Mint a Pixel', heart: 'The Heart', bench: 'Sit', guestbook: 'Show Book', notebook: 'Talk to tenfin9ers', bid: 'The Auction' };   // what it is, not what to do
 let hotTarget = null, rayTimer = 0;
 function checkHover() {
   ray.setFromCamera(centre, camera);
@@ -4037,6 +4033,7 @@ function checkHover() {
   if (hot !== hotTarget) {
     hotTarget = hot;
     cross.classList.toggle('hot', !!hot);
+    if (hot) promptEl.textContent = NAMES[hot.userData.interactive] || '';
     promptEl.classList.toggle('on', !!hot && !panelOpen);
   }
   checkPixel();
@@ -4196,6 +4193,7 @@ function step(dt) {
     if (px < pz) o.position.x = cx + (dx < 0 ? -hx : hx);
     else o.position.z = cz + (dz < 0 ? -hz : hz);
   };
+  block(8.9, -14.4, 0.46, 0.42);            // mint stand
   block(0, -5.6, 2.75, 1.0);                // colour case
   block(0, 0.9, 1.12, 1.4);                  // golf print case
   block(-5.6, -16, 1.7, 1.05);               // auction bay rope
