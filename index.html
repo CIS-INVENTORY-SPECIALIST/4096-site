@@ -322,7 +322,6 @@
   #fr .fr-title{margin:0 0 0 -4px;line-height:0;} #fr .fr-title img{display:block;width:100%;max-width:252px;height:auto;}
   #fr .fr-by{margin:0;font-size:13px;line-height:1.85;color:var(--cream);} #fr .fr-by span{display:block;color:var(--dim);}
   #fr .fr-none{margin:0;font-size:13px;line-height:1.7;color:var(--cream);}
-  #fr .fr-foot{margin:10px 0 0;font-size:11px;color:var(--dim);}
   #fr .fr-x{position:absolute;z-index:2;top:8px;right:10px;width:40px;height:40px;border:none;background:none;color:var(--cream);font:400 22px/1 var(--mono);cursor:pointer;}
   #fr button:focus-visible,#fr a:focus-visible{outline:2px solid var(--cream);outline-offset:2px;}
   /* the sale panel is Transient's own. these are its documented settings plus its class names, dressed in the same paper */
@@ -3555,7 +3554,7 @@ function loadSale() {
   if (frCss) { frCss.disabled = false; return; }
   frCss = document.createElement('link'); frCss.rel = 'stylesheet'; frCss.href = TL + 'css'; document.head.prepend(frCss);   // first in the head, so the room's own rules win
   window.tlConfig = { mode: 'dark', appName: '4096 Gallery', testnet: false };
-  frsale.innerHTML = '<tl-auction chain-id="1" contract-address="' + FINAL_ROUND.contract + '" token-id="' + FINAL_ROUND.token + '" auction-house-address="' + TL_HOUSE + '" refresh-interval="30000" view-on-transient="true"></tl-auction><p class="fr-foot">Powered by Transient</p>';
+  frsale.innerHTML = '<tl-auction chain-id="1" contract-address="' + FINAL_ROUND.contract + '" token-id="' + FINAL_ROUND.token + '" auction-house-address="' + TL_HOUSE + '" refresh-interval="30000" view-on-transient="true"></tl-auction>';
   const s = document.createElement('script'); s.type = 'module'; s.src = TL + 'js';
   s.onerror = () => { frsale.innerHTML = '<p class="fr-none">The sale panel could not load here.' + (FINAL_ROUND.page ? ' <a href="' + FINAL_ROUND.page + '" target="_blank" rel="noopener" style="color:inherit">Open it on Transient</a>' : '') + '</p>'; };
   document.head.appendChild(s);
@@ -4119,7 +4118,7 @@ let hotTarget = null, rayTimer = 0;
 function checkHover() {
   ray.setFromCamera(centre, camera);
   const hits = ray.intersectObjects(interactives, false);
-  const hot = hits.length && hits[0].distance < 4.6 ? hits[0].object : null;
+  const hot = entered && !panelOpen && hits.length && hits[0].distance < 4.6 ? hits[0].object : null;   // nothing is hot before entering or behind a card: /final-round arrives aimed at the piece and its name showed through the enter button
   if (hot !== hotTarget) {
     hotTarget = hot;
     cross.classList.toggle('hot', !!hot);
