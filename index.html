@@ -307,6 +307,41 @@
   #gbnote .gb-name{color:var(--ink);letter-spacing:.04em;overflow-wrap:anywhere;
     text-shadow:-1px 0 rgba(200,64,42,.7),1px 0 rgba(47,99,214,.7);}
   #gbnote .gb-you{background:rgba(200,64,42,.07);outline:1px solid var(--rule);}
+  /* Final Round's own card: black paper torn back over stripes and painted red, the way the piece tears. nothing here borrows the 4096 card */
+  #frwrap{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;background:rgba(9,3,4,.78);}
+  #frwrap.on{display:flex;}
+  #fr{--cream:#dcd3bb;--dim:#a29a87;--red:#c5140c;position:relative;box-sizing:border-box;width:min(1120px,94vw);max-height:92vh;max-height:92dvh;overflow:hidden auto;
+    display:grid;grid-template-columns:minmax(0,1fr) 392px;background:#0d0c0c url(fr-black.webp) 0 0/450px;color:var(--cream);font-family:var(--mono);box-shadow:0 40px 110px rgba(0,0,0,.7);}
+  #fr .fr-film{position:relative;aspect-ratio:4/3;background:#000;}
+  #fr .fr-film video{display:block;width:100%;height:100%;object-fit:cover;}
+  #fr .fr-sound{position:absolute;left:14px;bottom:14px;padding:10px 14px;border:none;background:rgba(10,8,8,.72);color:var(--cream);font:500 11px var(--mono);cursor:pointer;touch-action:manipulation;}
+  #fr .fr-side{position:relative;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:30px 34px 28px 88px;min-width:0;}
+  /* only the outer torn lip sits over the video, so no part of the picture is hidden */
+  #fr .fr-side::before{content:'';position:absolute;left:-34px;top:0;bottom:0;width:135px;background:url(fr-tear-side.webp) 0 0/135px 100%;pointer-events:none;}
+  #fr .fr-side>*{position:relative;}
+  #fr .fr-title{margin:0 0 0 -4px;line-height:0;} #fr .fr-title img{display:block;width:100%;max-width:252px;height:auto;}
+  #fr .fr-by{margin:0;font-size:13px;line-height:1.85;color:var(--cream);} #fr .fr-by span{display:block;color:var(--dim);}
+  #fr .fr-none{margin:0;font-size:13px;line-height:1.7;color:var(--cream);}
+  #fr .fr-foot{margin:10px 0 0;font-size:11px;color:var(--dim);}
+  #fr .fr-x{position:absolute;z-index:2;top:8px;right:10px;width:40px;height:40px;border:none;background:none;color:var(--cream);font:400 22px/1 var(--mono);cursor:pointer;}
+  #fr button:focus-visible,#fr a:focus-visible{outline:2px solid var(--cream);outline-offset:2px;}
+  /* the sale panel is Transient's own. these are its documented settings plus its class names, dressed in the same paper */
+  #fr tl-auction,body.fr-on{--background:#121010;--foreground:#dcd3bb;--card:#121010;--card-foreground:#dcd3bb;--popover:#121010;--popover-foreground:#dcd3bb;--dialog:#121010;--primary:#c5140c;--primary-foreground:#f4ecd8;--muted-foreground:#a29a87;--border:#4a423a;--input:#4a423a;--ring:#dcd3bb;--radius:0px;}
+  #fr tl-auction{display:block;min-height:150px;--title-font:var(--mono);--body-font:var(--mono);--mono-font:'IBM Plex Mono',monospace;}
+  #fr .tl-auction-root{padding:0;border:none;background:none;box-shadow:none;}
+  #fr .tl-lazy-placeholder{width:100%;min-height:146px;border:none;background:none;animation:none;font-size:13px;} #fr .tl-lazy-placeholder::before{content:'Reading the price from Ethereum';}   /* theirs is a blank outlined box */
+  #fr .tl-auction-price-display{font-size:30px;line-height:1.25;color:var(--cream);}
+  #fr .tl-auction-price-label,#fr .tl-auction-view-on-transient-text,#fr .tl-auction-duration-caption{font-size:12px;font-weight:400;color:var(--dim);}
+  #fr .tl-auction-connect-button,#fr .tl-auction-buy-now-button{width:100%;height:auto;min-height:54px;border:none;border-radius:0;background:var(--red) url(fr-red.webp) center/100% 100%;color:#f7efdc;font:500 14px var(--mono);cursor:pointer;
+    clip-path:polygon(0 5%,38% 0,71% 4%,100% 0,99.2% 52%,100% 97%,60% 100%,24% 96%,.6% 100%,1% 46%);}
+  #fr .tl-auction-connect-button:hover,#fr .tl-auction-buy-now-button:hover{filter:brightness(1.14);}
+  @media (max-width:760px){
+    #fr{display:block;width:min(430px,94vw);}
+    #fr .fr-side{gap:14px;padding:60px 24px 20px;}
+    #fr .fr-side::before{left:0;right:0;top:-26px;bottom:auto;width:auto;height:95px;background:url(fr-tear-top.webp) 50% 0/500px 95px;}
+    #fr .fr-title img{max-width:188px;}
+    #fr .fr-x{background:rgba(10,8,8,.72);top:8px;right:8px;}
+  }
   /* toast — ported from the site so wallet/mint outcomes are reported, not silent */
   .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(8px);z-index:40;
     background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;letter-spacing:.06em;
@@ -581,6 +616,18 @@ body.clean:not(.touch) #sticks { display: none !important; }
   <div class="sub">A room built by its own market. The canvas is on the far wall, still being painted.</div>
   <div class="go">CLICK TO ENTER</div>
   <div class="keys">WASD or ARROW KEYS to move · MOVE MOUSE to look</div>
+</div>
+
+<div id="frwrap">
+  <div id="fr" role="dialog" aria-modal="true" aria-label="Final Round">
+    <button class="fr-x" id="frx" aria-label="Close">×</button>
+    <div class="fr-film"><video id="frv" muted loop playsinline preload="none" poster="poster-final-round.jpg"></video><button class="fr-sound" id="frs">Turn sound on</button></div>
+    <div class="fr-side">
+      <h2 class="fr-title"><img src="fr-title.webp" alt="Final Round" width="900" height="611"></h2>
+      <p class="fr-by">tenfin9ers, 2026<span>9 second loop with sound</span></p>
+      <div id="frsale"></div>
+    </div>
+  </div>
 </div>
 
 <div id="mintwrap">
@@ -2012,10 +2059,10 @@ const FRAME = {
 };
 const grainTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#e9e9e9'; g.fillRect(0, 0, 512, 64); for (let i = 0; i < 90; i++) { const y = Math.random() * 64; g.strokeStyle = `rgba(${Math.random() < .7 ? '40,28,18' : '255,250,240'},${.05 + Math.random() * .16})`; g.lineWidth = .5 + Math.random() * 1.6; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + Math.random() * 6 - 3, 340, y + Math.random() * 6 - 3, 512, y); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.1, 9); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
 const SECTIONS = [
-  // what is being made right now. swap the file and the two lines when the work changes
+  // the red wall: one finished piece. a new piece = this file and title, its poster in POSTER, and the wall text beside it
   { num: '01', side: -1, z: -10.3, accent: '#8c3340', frame: 0x17171a, w: 3.9, h: 2.925, plain: true, panel: { z: -8.95, w: 8.7, h: 5.35, d: 0.18 },
-    collab: 'What I\u2019m working on', by: 'tenfin9ers · still in progress',
-    main: { url: 'swing.mp4', ar: 4 / 3 } },
+    collab: 'Final Round', by: 'tenfin9ers, 2026',
+    main: { url: 'final-round.mp4', ar: 4 / 3 }, card: 'finalround' },
 ];
 // pieces owned by the house. nothing goes here that isn't in the wallet (checked on chain 2026-12-26)
 const COLLECTION = { side: -1, z: 4.4, works: [
@@ -2042,7 +2089,7 @@ const SHOW = { live: null, doors: 0, ends: 0, auction: {}, readPrice: null };
 // bays can wear. Oversized files are downscaled under the GPU cap so a giant upload can't
 // crash the scene. GIFs animate by redrawing a live (offscreen) <img> to a canvas each frame.
 const MEDIA_GIFS = [];
-const POSTER = { 'swing.mp4': 'poster-swing.jpg', 'hmm-patron.mp4': 'poster-broken.jpg', 'ashish-dopamine.mp4': 'poster-dopamine.jpg', 'hmm-1of1.mp4': 'poster-heviilance.jpg' }, VIDEO_QUEUE = [];
+const POSTER = { 'final-round.mp4': 'poster-final-round.jpg', 'hmm-patron.mp4': 'poster-broken.jpg', 'ashish-dopamine.mp4': 'poster-dopamine.jpg', 'hmm-1of1.mp4': 'poster-heviilance.jpg' }, VIDEO_QUEUE = [];
 const startVideos = async () => { const order = Object.keys(POSTER); VIDEO_QUEUE.sort((a, b) => order.indexOf(a.url) - order.indexOf(b.url)); for (const q of VIDEO_QUEUE) await q.go(); };
 if (document.readyState === 'complete') setTimeout(startVideos, 1200); else addEventListener('load', () => setTimeout(startVideos, 1200));
 const MEDIA_VIDEOS = [];   // bay videos + their bay's world position, for the near-only playback in stepMedia
@@ -2368,6 +2415,7 @@ function stepGlitch(dt) {
 
 
 const LX = RW / 2 - 0.06;
+let finalArt = null;   // Final Round on the red wall: click it and its card opens
 SECTIONS.forEach(sec => {
   const grp = new THREE.Group();
   grp.position.set(sec.side * LX, 0, sec.z);
@@ -2382,11 +2430,14 @@ SECTIONS.forEach(sec => {
     const P = sec.panel, m = new THREE.MeshBasicMaterial({ color: 0x4a1712 }), edge = new THREE.MeshStandardMaterial({ color: 0x431511, roughness: 0.9 });
     const slab = new THREE.Mesh(new THREE.BoxGeometry(P.w, P.h, P.d), [edge, edge, edge, edge, m, edge]); slab.position.set(sec.side * (RW / 2 - P.d / 2), P.h / 2, P.z); slab.rotation.y = sec.side === -1 ? Math.PI / 2 : -Math.PI / 2; scene.add(slab); P.mat = m;
     const sh = wallShade(P.w, P.h); const sg = wallGroup(sec.side, P.z); sh.position.y = P.h / 2 - 0.12; sh.position.z = 0.012; sg.add(sh);
-    const wt = wallText({ title: ['What I\u2019m', 'working on'], sub: ['tenfin9ers'], ink: '#f1e4d2', dim: '#c79a8c' }, 2.9); const tg = wallGroup(sec.side, P.z); wt.position.set(-2.45, 2.62, P.d + 0.014); tg.add(wt);
+    const wt = wallText({ title: ['Final', 'Round'], sub: ['tenfin9ers, 2026'], ink: '#f1e4d2', dim: '#c79a8c' }, 2.9); const tg = wallGroup(sec.side, P.z); wt.position.set(-2.45, 2.62, P.d + 0.014); tg.add(wt);
     grp.position.x = sec.side * (RW / 2 - P.d - 0.004);
   }
   const main = sec.plain ? smallFrame(mainTex, sec.w, sec.h, { frame: 'black', fw: 0.085, mw: 0.16, depth: 0.10, mat: '#f1ebde' }) : pieceMesh(mainTex, sec.w || 2.3, sec.h || 2.9, sec.frame, sec.main && sec.main.ar, !!sec.collab || isPlotter);
   main.position.set(0, 2.35, 0); grp.add(main);
+  if (sec.card) { finalArt = main.userData.art; finalArt.userData.interactive = sec.card;
+    const half = Math.tan(camera.fov * Math.PI / 360), back = Math.max(4.2, sec.h * 0.72 / half, sec.w * 0.62 / (half * innerWidth / innerHeight));   // /final-round: the whole frame on screen, phone or desktop
+    SEE_AT['final-round'] = { pos: [sec.side * (LX - Math.min(back, 11)), 1.7, sec.z], look: [sec.side * LX, 2.3, sec.z], h: sec.h }; }
   if (isPlotter) buildPlotter(grp);
   if (!sec.collab && !isPlotter) {                    // covered for the show
     main.visible = false;
@@ -2539,7 +2590,7 @@ const wallSpot = (side, z, x, y, back) => { const wz = z + (side === -1 ? -x : x
   SEE_AT.mint = { pos: [7.7, 1.6, -12.5], look: [8.9, 1.15, -14.4] };
   const seeNow = s => { camera.position.set(...SEE_AT[s].pos); camera.lookAt(...SEE_AT[s].look); };
   if (DEBUG) window.__see = s => {   // the preview pictures: straight on and close, a long lens, like a catalogue photo
-    const a = SEE_AT[s]; camera.fov = 34; camera.updateProjectionMatrix(); camera.position.set(a.look[0] - F.side * a.h * 0.6 / Math.tan(17 * Math.PI / 180), a.look[1], a.look[2]); camera.lookAt(...a.look); };
+    const a = SEE_AT[s]; camera.fov = 34; camera.updateProjectionMatrix(); camera.position.set(a.look[0] - Math.sign(a.look[0]) * a.h * 0.6 / Math.tan(17 * Math.PI / 180), a.look[1], a.look[2]); camera.lookAt(...a.look); };
   if (SEE && Object.hasOwn(SEE_AT, SEE)) { seeNow(SEE);   // an unknown name just opens the front door
     const q = new URLSearchParams(location.search); q.delete('see'); try { history.replaceState(null, '', '/' + SEE + (q.size ? '?' + q : '')); } catch (_) {} }   // the address bar keeps the link worth copying
   const wt = wallText({ title: ['Sunday Mornings', 'with My Aunt'], sub: ['tenfin9ers, 2026', '18 pieces, all collected'], ink: '#efe8d8', dim: '#b9c2b2' }, 3.1); wt.position.set(-total / 2 - 1.75, 2.42, 0.012); g.add(wt);
@@ -3233,7 +3284,7 @@ addEventListener('keydown', e => {
   if (e.code === 'Escape' && glide) { glide = null; lastPanelClose = performance.now(); }   // Esc exits a glide, never the room
   else if (e.code === 'Escape' && wizOpen) closeWizard();
   else if (e.code === 'Escape' && broOpen) closeBrochure();
-  else if (e.code === 'Escape' && panelOpen) { if (gbwrap.classList.contains('on')) closeGuestbookNote(); else closeMint(); }   // close whichever card is actually up
+  else if (e.code === 'Escape' && panelOpen) { if (gbwrap.classList.contains('on')) closeGuestbookNote(); else if (frwrap.classList.contains('on')) closeFinal(); else closeMint(); }   // close whichever card is actually up
   else if (e.code === 'Escape' && entered && !controls.isLocked
            && performance.now() - lastPanelClose > 800) exitToOverlay();   // grace: a double-Esc after a panel can't eject you to the start screen
   if (e.code === 'KeyE' && hotTarget) activateHot();
@@ -3490,6 +3541,44 @@ function openMint() {
   renderer.domElement.classList.remove('walk');   // panel is open — give the OS cursor back for clicking
   if (controls.isLocked) controls.unlock();
 }
+// ---- Final Round's card ----
+// the piece's contract and token, and its page on Transient. the price is read live, never written here.
+const FINAL_ROUND = { contract: '0xaf1c0f713d94d3c0f316bb5940c4851e438a5ae8', token: 1, page: 'https://www.transient.xyz/nfts/ethereum/0xaf1c0f713d94d3c0f316bb5940c4851e438a5ae8/1' };
+const TL = 'https://cdn.jsdelivr.net/npm/@transientlabs/tl-embeds@1.15.3/dist/cdn/index.', TL_HOUSE = '0x6f66b95a0c512f3497fb46660e0bc3b94b989f8d';   // one exact version, never 'latest': this code asks people's wallets to sign
+const frwrap = document.getElementById('frwrap'), frv = document.getElementById('frv'), frs = document.getElementById('frs'), frsale = document.getElementById('frsale');
+let frCss = null;
+const paintSound = () => { frs.textContent = frv.muted ? 'Turn sound on' : 'Turn sound off'; };
+frv.addEventListener('volumechange', paintSound);
+frs.addEventListener('click', e => { e.stopPropagation(); frv.muted = !frv.muted; frv.play().catch(() => {}); });
+function loadSale() {
+  if (!FINAL_ROUND.contract || FINAL_ROUND.token === null) { frsale.innerHTML = '<p class="fr-none">Not for sale yet.</p>'; return; }
+  if (frCss) { frCss.disabled = false; return; }
+  frCss = document.createElement('link'); frCss.rel = 'stylesheet'; frCss.href = TL + 'css'; document.head.prepend(frCss);   // first in the head, so the room's own rules win
+  window.tlConfig = { mode: 'dark', appName: '4096 Gallery', testnet: false };
+  frsale.innerHTML = '<tl-auction chain-id="1" contract-address="' + FINAL_ROUND.contract + '" token-id="' + FINAL_ROUND.token + '" auction-house-address="' + TL_HOUSE + '" refresh-interval="30000" view-on-transient="true"></tl-auction><p class="fr-foot">Powered by Transient</p>';
+  const s = document.createElement('script'); s.type = 'module'; s.src = TL + 'js';
+  s.onerror = () => { frsale.innerHTML = '<p class="fr-none">The sale panel could not load here.' + (FINAL_ROUND.page ? ' <a href="' + FINAL_ROUND.page + '" target="_blank" rel="noopener" style="color:inherit">Open it on Transient</a>' : '') + '</p>'; };
+  document.head.appendChild(s);
+}
+function openFinal() {
+  if (panelOpen) return;
+  panelOpen = true; frwrap.classList.add('on'); document.body.classList.add('fr-on');
+  if (!frv.src) frv.src = 'final-round.mp4';
+  frv.muted = true; frv.currentTime = 0; frv.play().catch(() => {}); paintSound(); loadSale();
+  cross.classList.remove('on'); promptEl.classList.remove('on'); broDock.classList.remove('on'); sticksEl.classList.remove('on');
+  renderer.domElement.classList.remove('walk');
+  if (controls.isLocked) controls.unlock();
+}
+function closeFinal() {
+  panelOpen = false; frwrap.classList.remove('on'); document.body.classList.remove('fr-on'); lastPanelClose = performance.now(); frv.pause();
+  if (frCss) frCss.disabled = true;   // Transient's stylesheet resets margins and headings for the whole page: it is only on while this card is
+  if (entered) { showHud(); tryLock(); }
+  else enter.style.display = 'flex';
+}
+document.getElementById('frx').addEventListener('click', e => { e.stopPropagation(); closeFinal(); });
+frwrap.addEventListener('click', e => { if (e.target === frwrap) closeFinal(); });
+if (DEBUG) window.__final = openFinal;
+
 let lastPanelClose = 0;
 function closeMint() {
   panelOpen = false; mintwrap.classList.remove('on'); lastPanelClose = performance.now();
@@ -3982,7 +4071,7 @@ function buildBidBar() {
 // click or press E to bid (a DOM button can't be reached under pointer-lock, a 3D
 // object the crosshair activates can). Same honesty gate as the bar: only once the
 // auction's door is actually open, only at the live bay, nowhere else.
-const interactives = [kScreen, vGlass, vBody, heartArt, ...BENCH_SEATS, guestbookHit, notebookHit].filter(Boolean);   // anything the crosshair can activate (the live lot's bid marker is pushed on at 8pm)
+const interactives = [kScreen, vGlass, vBody, heartArt, ...BENCH_SEATS, guestbookHit, notebookHit, finalArt].filter(Boolean);   // anything the crosshair can activate (the live lot's bid marker is pushed on at 8pm)
 let bidStand = null;
 function buildBidStand() {
   if (bidStand) return;
@@ -4025,7 +4114,7 @@ if (DEBUG) window.__show = { SHOW, rebuild: () => { buildBidBar(); buildBidStand
 // ---- crosshair interaction (kiosk) ----
 const ray = new THREE.Raycaster();
 const centre = new THREE.Vector2(0, 0);
-const NAMES = { mint: 'Mint a Pixel', heart: 'The Heart', bench: 'Sit', guestbook: 'Show Book', notebook: 'Talk to tenfin9ers', bid: 'The Auction' };   // what it is, not what to do
+const NAMES = { mint: 'Mint a Pixel', heart: 'The Heart', bench: 'Sit', guestbook: 'Show Book', notebook: 'Talk to tenfin9ers', bid: 'The Auction', finalround: 'Final Round' };   // what it is, not what to do
 let hotTarget = null, rayTimer = 0;
 function checkHover() {
   ray.setFromCamera(centre, camera);
@@ -4108,6 +4197,7 @@ function activateHot() {
   }
   else if (hotTarget.userData.interactive === 'guestbook') openGuestbookNote();   // the show book
   else if (hotTarget.userData.interactive === 'notebook') openGuestbookNote('note');
+  else if (hotTarget.userData.interactive === 'finalround') openFinal();
   else if (hotTarget.userData.interactive === 'bid') { if (openAuction) openAuction(); }   // the live lot's own marker
   else openMint();
 }
